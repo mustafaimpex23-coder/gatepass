@@ -46,6 +46,16 @@ textarea{resize:vertical;min-height:56px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 button{font:600 15px "Open Sans",sans-serif;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
 button.main{background:var(--band);border-color:var(--band);color:#fff}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:14px}
+.modal[hidden]{display:none}
+.modal .box{background:#fff;border-radius:12px;padding:18px;width:min(760px,100%);max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 4px;font-size:18px}
+.modal .sub{margin:0 0 10px;color:var(--muted);font-size:14px}
+.modal td{vertical-align:middle}
+.modal td.tick input{width:22px;height:22px}
+.modal tr.off td:not(.tick){opacity:.45}
+#histFind{margin-bottom:8px}
+.hist li .bal{background:var(--band);color:#fff;border-color:var(--band)}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .pick button{padding:10px 6px;font-size:14px}
 @media(max-width:420px){.pick{grid-template-columns:1fr}}
@@ -212,6 +222,7 @@ header .acts button{min-height:38px;padding:6px 12px;font-size:14px;background:t
 
   <div class="panel">
     <h2>Saved gate passes</h2>
+    <input id="histFind" type="search" placeholder="Search Sr. No, PO no, demand or party" aria-label="Search saved gate passes">
     <ul class="hist" id="hist"></ul>
   </div>
 </section>
@@ -233,6 +244,19 @@ header .acts button{min-height:38px;padding:6px 12px;font-size:14px;background:t
 </main>
 
 <div id="printArea"></div>
+<div class="modal" id="resend" hidden role="dialog" aria-modal="true" aria-labelledby="rsTitle">
+  <div class="box">
+    <h3 id="rsTitle">Items not sent</h3>
+    <p class="sub">Tick the items that are going now, and change the quantity if only part is going.</p>
+    <div class="scroll"><table class="items"><thead><tr><th></th><th>Code</th><th>Particulars</th><th>Qty</th><th>Unit</th></tr></thead><tbody id="rsRows"></tbody></table></div>
+    <p id="rsErr" class="note err" hidden></p>
+    <div class="row">
+      <button type="button" class="main" id="rsNew">Make new gate pass</button>
+      <button type="button" id="rsAdd">Add to current gate pass</button>
+      <button type="button" class="link" id="rsClose">Cancel</button>
+    </div>
+  </div>
+</div>
 <div class="howto" id="howto" hidden>
   <p><b>Add Gate Pass to your Home Screen</b></p>
   <p id="howtoText"></p>
@@ -739,7 +763,7 @@ function today(){ const d = new Date(); return d.getFullYear() + '-' + String(d.
 function fresh(){
   FIELDS.forEach(f => $(f).value = '');
   setNo(); $('gpDate').value = today();
-  items = [blank()]; checks = []; $('rawBox').hidden = true; drawItems(); render();
+  items = [blank()]; checks = []; balanceOf = []; $('rawBox').hidden = true; drawItems(); render();
 }
 FIELDS.forEach(f => $(f).addEventListener('input', render));
 
@@ -832,19 +856,74 @@ function note(msg, err){ const n = $('pdfNote'); n.textContent = msg; n.classNam
 /* ---------- save, print, history ---------- */
 let saved = store.get('history', []);
 function drawHist(){
-  $('hist').innerHTML = saved.length ? saved.map((h, i) => `<li><span>Sr. ${esc(h.v.gpNo)} · ${esc(h.v.party || 'No party')}<em>${esc(fmtDate(h.v.gpDate))} · PO ${esc(h.v.poNo || '-')}</em></span>
-    <button type="button" data-open="${i}">Open</button><button type="button" class="link" data-rm="${i}">Delete</button></li>`).join('')
-    : '<li><span><em>Gate passes you print are kept here on this computer.</em></span></li>';
+  const q = ($('histFind').value || '').trim().toLowerCase();
+  const rows = saved.map((h, i) => [h, i]).filter(([h]) => !q || [h.v.gpNo, h.v.poNo, h.v.demand, h.v.party].join(' ').toLowerCase().includes(q));
+  $('hist').innerHTML = rows.length ? rows.map(([h, i]) => `<li><span>Sr. ${esc(h.v.gpNo)} · ${esc(h.v.party || 'No party')}<em>${esc(fmtDate(h.v.gpDate))} · PO ${esc(h.v.poNo || '-')}${h.v.demand ? ' · Dmnd ' + esc(h.v.demand) : ''}${h.balanceIn && h.balanceIn.length ? ' · balance sent in Sr. ' + esc(h.balanceIn.join(', ')) : ''}${h.balanceOf && h.balanceOf.length ? ' · balance of Sr. ' + esc(h.balanceOf.join(', ')) : ''}</em></span>
+    <button type="button" data-open="${i}">Open</button><button type="button" class="bal" data-bal="${i}">Send balance</button><button type="button" class="link" data-rm="${i}">Delete</button></li>`).join('')
+    : `<li><span><em>${q ? 'No saved gate pass matches.' : 'Gate passes you save or print are kept here on this device.'}</em></span></li>`;
 }
+$('histFind').addEventListener('input', drawHist);
 $('hist').addEventListener('click', e => {
-  const o = e.target.closest('[data-open]'), r = e.target.closest('[data-rm]');
-  if (o) { const h = saved[+o.dataset.open]; FIELDS.forEach(f => $(f).value = h.v[f] || ''); items = h.items.length ? h.items.map(it => Object.assign(blank(), it)) : [blank()]; checks = h.checks || []; drawItems(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  if (r) { saved.splice(+r.dataset.rm, 1); store.set('history', saved); drawHist(); }
+  const o = e.target.closest('[data-open]'), r = e.target.closest('[data-rm]'), b = e.target.closest('[data-bal]');
+  if (o) { const h = saved[+o.dataset.open]; FIELDS.forEach(f => $(f).value = h.v[f] || ''); items = h.items.length ? h.items.map(it => Object.assign(blank(), it)) : [blank()]; checks = h.checks || []; balanceOf = h.balanceOf ? [...h.balanceOf] : []; drawItems(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (b) openResend(+b.dataset.bal);
+  if (r) { const h = saved[+r.dataset.rm]; if (window.confirm ? confirm(`Delete gate pass Sr. ${h.v.gpNo}?`) : true) { saved.splice(+r.dataset.rm, 1); store.set('history', saved); drawHist(); } }
 });
+
+/* ---------- items that were not sent: pick them from an old gate pass for a new one ---------- */
+let balanceOf = [], rsFrom = null;
+function openResend(i){
+  rsFrom = saved[i];
+  const list = rsFrom.items.filter(it => (String(it.desc) + it.qty + it.code).trim());
+  $('rsTitle').textContent = `Gate pass Sr. ${rsFrom.v.gpNo} · ${rsFrom.v.party || ''} · PO ${rsFrom.v.poNo || '-'}`;
+  $('rsRows').innerHTML = list.map((it, j) => `<tr class="off" data-j="${j}">
+    <td class="tick"><input type="checkbox" aria-label="Send item ${j + 1}"></td>
+    <td>${esc(it.code)}</td><td>${esc(it.desc)}${it.po ? `<br><small style="color:var(--muted)">PO ${esc(it.po)}</small>` : ''}</td>
+    <td><input value="${esc(it.qty)}" style="width:80px" inputmode="decimal" aria-label="Quantity ${j + 1}"></td><td>${esc(it.unit)}</td></tr>`).join('');
+  $('rsErr').hidden = true; $('resend').hidden = false;
+}
+$('rsRows').addEventListener('change', e => { const tr = e.target.closest('tr'); if (tr && e.target.type === 'checkbox') tr.classList.toggle('off', !e.target.checked); });
+$('rsRows').addEventListener('input', e => { const tr = e.target.closest('tr'); if (tr && e.target.type !== 'checkbox') { tr.querySelector('[type=checkbox]').checked = true; tr.classList.remove('off'); } });
+$('rsClose').addEventListener('click', () => { $('resend').hidden = true; });
+function picked(){
+  const list = rsFrom.items.filter(it => (String(it.desc) + it.qty + it.code).trim());
+  return [...$('rsRows').querySelectorAll('tr')].filter(tr => tr.querySelector('[type=checkbox]').checked).map(tr => {
+    const it = list[+tr.dataset.j];
+    return { code: it.code || '', desc: it.desc, qty: tr.querySelector('input:not([type])').value.trim() || it.qty, unit: it.unit, po: it.po || '' };
+  });
+}
+function useBalance(asNew){
+  const sel = picked();
+  if (!sel.length) { $('rsErr').textContent = 'Tick at least one item.'; $('rsErr').hidden = false; return; }
+  const h = rsFrom, pos = joinU(sel.map(it => it.po)) || h.v.poNo || '';
+  const note = `Balance of Gate Pass Sr. ${h.v.gpNo}`;
+  if (asNew) {
+    fresh();
+    $('party').value = h.v.party || ''; $('address').value = h.v.address || '';
+    $('poNo').value = pos; $('poDate').value = h.v.poDate || ''; $('demand').value = h.v.demand || '';
+    $('orderRef').value = h.v.orderRef || ''; $('remarks').value = note;
+    items = sel; balanceOf = [h.v.gpNo];
+  } else {
+    items = items.filter(it => (String(it.desc) + it.qty + it.code).trim()).concat(sel);
+    $('poNo').value = joinU([$('poNo').value, pos]); $('demand').value = joinU([$('demand').value, h.v.demand]);
+    if (!$('party').value) $('party').value = h.v.party || '';
+    $('remarks').value = [$('remarks').value, note].filter(Boolean).join(' | ');
+    if (!balanceOf.includes(h.v.gpNo)) balanceOf.push(h.v.gpNo);
+  }
+  $('resend').hidden = true;
+  drawItems(); render();
+  status(`${sel.length} item${sel.length > 1 ? 's' : ''} from gate pass Sr. ${h.v.gpNo} ${asNew ? 'put on new gate pass Sr. ' + $('gpNo').value : 'added to this gate pass'}. Check it, then save the PDF.`, 'ok');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('rsNew').addEventListener('click', () => useBalance(true));
+$('rsAdd').addEventListener('click', () => useBalance(false));
+
 function savePass(){
-  const s = { v: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), items: JSON.parse(JSON.stringify(items)), checks: JSON.parse(JSON.stringify(checks)), at: Date.now() };
+  const s = { v: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), items: JSON.parse(JSON.stringify(items)), checks: JSON.parse(JSON.stringify(checks)), balanceOf: [...balanceOf], at: Date.now() };
   const at = saved.findIndex(h => h.v.gpNo === s.v.gpNo);
-  if (at >= 0) saved[at] = s; else {
+  // the old gate pass remembers which new one carried its balance
+  balanceOf.forEach(no => { const old = saved.find(h => h.v.gpNo === no); if (old && no !== s.v.gpNo) { old.balanceIn = old.balanceIn || []; if (!old.balanceIn.includes(s.v.gpNo)) old.balanceIn.push(s.v.gpNo); } });
+  if (at >= 0) { s.balanceIn = saved[at].balanceIn; saved[at] = s; } else {
     saved.unshift(s);
     if (s.v.gpNo === (settings.prefix || '') + settings.nextNo) { settings.nextNo++; $('nextNo').value = settings.nextNo; store.set('settings', settings); }
   }
