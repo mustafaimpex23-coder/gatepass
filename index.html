@@ -1,788 +1,1259 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>MK Packaging | Luxury Custom Box Manufacturer</title>
-    <!-- Instant Vercel Caching & Performance Hints -->
-    <meta http-equiv="Cache-Control" content="public, max-age=31536000, immutable">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Vanilla Tilt JS for 3D Cards -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mustafa Impex Gate Pass</title>
+<meta name="theme-color" content="#3b3b3d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Gate Pass">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain office tool, calm and exact
+   IDEA: the Mustafa Impex gate pass pad — charcoal bands, ruled lines, logo watermark
+   PICTURE: the live gate pass itself, beside the controls
+   COLOUR and TYPE: pad white, charcoal #3b3b3d bands, pen blue #1d3fae entries; Open Sans + Kalam for the filled-in values
+   LAYOUT: controls left, sticky preview right; stacks under 980px */
+:root{--bg:#ecebe8;--paper:#fff;--ink:#1d1d1f;--muted:#5f5f66;--band:#3b3b3d;--soft:#e7e7e8;--pen:#1d3fae;--line:#d6d4cf;--ok:#1d6b3a;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
+header{background:var(--band);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font:700 20px/1.1 "Open Sans",sans-serif;margin:0}
+header span{opacity:.8;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;padding:20px max(4vw,16px) 40px;max-width:1400px;margin:auto}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.panel h2{font:700 16px/1.2 "Open Sans",sans-serif;margin:0 0 12px;display:flex;gap:8px;align-items:center}
+.panel h2 b{background:var(--band);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+.drop{border:2px dashed var(--band);background:var(--soft);border-radius:10px;padding:22px 14px;text-align:center;cursor:pointer}
+.drop.over{background:#d7d7da}
+.drop strong{display:block;font-size:17px}
+.drop small{color:var(--muted)}
+#status{margin-top:10px;font-size:14px;color:var(--muted);min-height:21px}
+#status.err{color:var(--err);font-weight:600}#status.ok{color:var(--ok);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--band);transition:width .2s}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;font:16px "Open Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
+textarea{resize:vertical;min-height:56px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{font:600 15px "Open Sans",sans-serif;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.main{background:var(--band);border-color:var(--band);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.pick button{padding:10px 6px;font-size:14px}
+@media(max-width:420px){.pick{grid-template-columns:1fr}}
+.checks{border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px;background:#fff;border:1px solid var(--line)}
+.checks div{padding:4px 0;display:flex;gap:8px;align-items:flex-start}
+.checks b{flex:none}
+.checks .ok{color:var(--ok)}.checks .bad{color:var(--err)}.checks .unk{color:#8a5a00}
+button.share{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.note{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ok)}.note.err{color:var(--err)}
+button.link{border:0;background:none;color:var(--pen);padding:6px;min-height:0;text-decoration:underline}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.items{width:100%;border-collapse:collapse;font-size:14px}
+.items th{font-size:12px;text-align:left;color:var(--muted);padding:4px}
+.items td{padding:3px;vertical-align:top}
+.items input{padding:7px;font-size:15px}
+.items textarea{padding:7px;font-size:15px;min-height:40px}
+.items td.x button{min-height:36px;padding:4px 10px;color:var(--err)}
+details{margin-top:10px}summary{cursor:pointer;font-size:14px;color:var(--pen)}
+pre{white-space:pre-wrap;font-size:12px;background:#f5f5f3;padding:10px;border-radius:6px;max-height:260px;overflow:auto}
+.hist{list-style:none;padding:0;margin:0;font-size:14px}
+.hist li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.hist li span{flex:1}.hist li em{color:var(--muted);font-style:normal;font-size:12px;display:block}
+.right{position:sticky;top:12px;align-self:start}
+@media(max-width:980px){.right{position:static}}
+.previewhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.previewhead p{margin:0;color:var(--muted);font-size:14px}
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            black: '#08090B',
-                            dark: '#0F1115',
-                            card: '#16191E',
-                            gold: '#D4AF37',
-                            goldLight: '#F3E5AB',
-                            goldDark: '#AA7C11',
-                            accent: '#E2C044'
-                        }
-                    },
-                    fontFamily: {
-                        heading: ['Cinzel', 'serif'],
-                        body: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #08090B;
-            color: #E2E8F0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-        }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FFF099 0%, #D4AF37 50%, #997A15 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-btn {
-            background: linear-gradient(135deg, #D4AF37 0%, #AA7C11 100%);
-            color: #08090B;
-            font-weight: 700;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .gold-btn:hover {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
-            transform: translateY(-2px);
-        }
-        .gold-btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none;
-        }
-        .glass-nav {
-            background: rgba(8, 9, 11, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-        }
+/* ---------- the gate pass (same layout as the printed pad) ---------- */
+.gp{background:#fff;color:#2b2b2d;max-width:560px;margin:0 auto 20px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;flex-direction:column;aspect-ratio:148/210;position:relative;overflow:hidden;font-size:13px}
+.gp .logo{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px 0 8px}
+.gp .logo svg{height:40px;width:auto}
+.gp .logo img{max-height:52px;max-width:70%}
+.gp .logo .wm{line-height:1}
+.gp .logo .wm b{display:block;font-size:24px;font-weight:600;color:#3b3b3d}
+.gp .logo .wm i{display:block;font-style:normal;font-size:12px;letter-spacing:.62em;color:#3b3b3d;padding-left:4px}
+.gp .band{background:var(--band);color:#fff;text-align:center;font-weight:700;font-size:15px;letter-spacing:.5px;padding:5px 0}
+.gp .copy{position:absolute;top:12px;right:14px;font-size:10px;font-weight:700;border:1px solid #3b3b3d;padding:1px 6px}
+.gp .head{padding:10px 22px 8px;display:grid;grid-template-columns:1.2fr 1fr;gap:6px 24px;border-bottom:3px solid var(--band)}
+.gp .head .full{grid-column:1/-1}
+.gp .fld{display:flex;align-items:baseline;gap:6px;font-size:12px;white-space:nowrap}
+.gp .fld u{flex:1;text-decoration:none;border-bottom:1px solid #555;font:700 16px/1.25 Kalam,cursive;color:var(--pen);white-space:normal;padding-left:4px;min-height:20px}
+.gp .lines{flex:1;position:relative;padding:0 22px}
+.gp .lines .mark{position:absolute;inset:8% 18%;opacity:.13;pointer-events:none;display:grid;place-items:center}
+.gp .lines .mark svg,.gp .lines .mark img{width:100%;max-height:100%;object-fit:contain}
+.gp .ln{position:relative;display:flex;gap:10px;align-items:flex-end;min-height:26px;border-bottom:1px dotted #555;font:400 15px/1.3 Kalam,cursive;color:var(--pen);padding:3px 0 1px}
+.gp .ln .d{flex:1}
+.gp .ln .q{white-space:nowrap;font-weight:700}
+.gp .ln .c{font-size:12px;opacity:.85;white-space:nowrap}
+.gp .ln.ref{font-size:13px}
+.gp .ln.tot{font-weight:700}
+.gp.dense{aspect-ratio:auto;min-height:780px}
+.gp.dense .ln{min-height:20px;font-size:13px;padding:1px 0}
+.gp.dense .ln.ref{font-size:12px}
+.gp .ln.sign{justify-content:space-between;font:12px "Open Sans",sans-serif;color:#2b2b2d;border-bottom:0;padding-top:18px}
+.gp .foot{background:var(--band);color:#fff;text-align:center;font-size:14px;padding:8px 10px;margin-top:6px;display:flex;justify-content:center;align-items:center;gap:6px}
+@media(max-width:600px){.gp{aspect-ratio:auto;min-height:640px}.gp .head{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 
-        /* Hero Canvas */
-        #hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* Responsive Portfolio Card Tilt Styling */
-        .portfolio-card {
-            transform-style: preserve-3d;
-            perspective: 1000px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .portfolio-card:hover {
-            border-color: rgba(212, 175, 55, 0.9);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.3);
-        }
-        .card-img-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4/3;
-            overflow: hidden;
-            border-radius: 0.75rem;
-            background-color: #0F1115;
-        }
-        .card-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .portfolio-card:hover .card-img-wrapper img {
-            transform: scale(1.05);
-        }
-
-
-        /* Animated three-line (burger) icon */
-        .burger { width: 26px; height: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-        .burger span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: width 0.3s ease, transform 0.35s ease, opacity 0.3s ease; transform-origin: center; }
-        .burger span:nth-child(1) { width: 100%; }
-        .burger span:nth-child(2) { width: 65%; margin-left: auto; }
-        .burger span:nth-child(3) { width: 85%; }
-        .burger:hover span, .burger:focus-visible span { width: 100%; }
-        .burger:active span:nth-child(1) { transform: translateX(4px); }
-        .burger:active span:nth-child(3) { transform: translateX(-4px); }
-
-        /* Drawer open animations */
-        #mobile-menu .menu-item { opacity: 0; transform: translateX(28px); transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease; }
-        #mobile-menu.menu-open .menu-item { opacity: 1; transform: translateX(0); }
-        #mobile-menu.menu-open .menu-item:nth-child(1) { transition-delay: 0.12s; }
-        #mobile-menu.menu-open .menu-item:nth-child(2) { transition-delay: 0.19s; }
-        #mobile-menu.menu-open .menu-item:nth-child(3) { transition-delay: 0.26s; }
-        #mobile-menu.menu-open .menu-item:nth-child(4) { transition-delay: 0.33s; }
-        #mobile-menu .menu-item:hover { transform: translateX(-4px); }
-        #mobile-menu .menu-footer { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease 0.4s, transform 0.45s ease 0.4s; }
-        #mobile-menu.menu-open .menu-footer { opacity: 1; transform: translateY(0); }
-        #mobile-menu .burger span { transform: scaleX(0); }
-        #mobile-menu.menu-open .burger span { transform: scaleX(1); }
-        #mobile-menu.menu-open .burger span:nth-child(1) { transition-delay: 0.15s; }
-        #mobile-menu.menu-open .burger span:nth-child(2) { transition-delay: 0.25s; }
-        #mobile-menu.menu-open .burger span:nth-child(3) { transition-delay: 0.35s; }
-
-        /* Query form success animation */
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .success-pop { animation: popIn 0.5s ease forwards; }
-    </style>
+/* ---------- login ---------- */
+.login{display:none;position:fixed;inset:0;z-index:50;background:var(--band);place-items:center;padding:20px}
+body.locked .login{display:grid}
+body.locked header,body.locked main{display:none}
+.login form{background:#fff;border-radius:14px;padding:28px 24px;width:min(380px,100%);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.login .brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.login .brand svg{height:44px;width:auto}
+.login .brand b{display:block;font-size:24px;font-weight:600;color:#3b3b3d;line-height:1}
+.login .brand i{display:block;font-style:normal;font-size:12px;letter-spacing:.62em;color:#3b3b3d}
+.login h2{text-align:center;margin:6px 0 16px;font-size:15px;letter-spacing:.5px;color:var(--muted)}
+.login button{width:100%;margin-top:16px}
+.login .keep{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin-top:12px}
+.login .keep input{width:auto}
+.login .bad{color:var(--err);font-size:14px;font-weight:600;min-height:20px;margin:10px 0 0}
+header .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header .acts button{min-height:38px;padding:6px 12px;font-size:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.howto{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;border-radius:12px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);max-width:460px;margin:auto}
+.howto p{margin:0 0 10px}
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  header,main{display:none!important}
+  #printArea{display:flex;gap:0}
+  #printArea .gp{box-shadow:none;max-width:none;margin:0;width:148mm;height:209mm;min-height:0;aspect-ratio:auto;flex:none;border-right:1px dashed #999}
+  #printArea .gp:last-child{border-right:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style id="pageSize">@page{size:A5 portrait;margin:0}</style>
 </head>
-<body class="antialiased text-gray-200">
+<body class="locked">
+<div class="login" id="login">
+  <form id="loginForm" autocomplete="on">
+    <div class="brand"><svg viewBox="0 0 100 80" aria-hidden="true"><g fill="#3b3b3d"><polygon points="15,22 2,40 15,58 22,58 9,40 22,22"/><polygon points="85,22 98,40 85,58 78,58 91,40 78,22"/><path d="M25 8h9l16 22 16-22h9v52h-8V22L50 45 33 22v38h-8z"/><circle cx="50" cy="52" r="4.5"/><rect x="46.5" y="59" width="7" height="19"/></g></svg><span><b>Mustafa</b><i>IMPEX</i></span></div>
+    <h2>GATE PASS · LOG IN</h2>
+    <label for="lgUser">Username</label><input id="lgUser" name="username" autocomplete="username" autocapitalize="none" required>
+    <label for="lgPass">Password</label><input id="lgPass" name="password" type="password" autocomplete="current-password" required>
+    <label class="keep"><input type="checkbox" id="lgKeep" checked> Keep me logged in on this device</label>
+    <p class="bad" id="lgBad" role="alert"></p>
+    <button class="main" type="submit">Log in</button>
+  </form>
+</div>
+<header>
+  <h1>Gate Pass Maker · Mustafa Impex</h1>
+  <div class="acts"><button type="button" id="installBtn" hidden>📲 Add to Home Screen</button><button type="button" id="logoutBtn">Log out</button></div>
+</header>
 
-    <!-- Header Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                
-                <!-- Logo -->
-                <a href="#" class="flex items-center gap-2 sm:gap-3 group">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-brand-gold/40 flex items-center justify-center bg-brand-dark group-hover:border-brand-gold transition-colors shadow-lg">
-                        <span class="font-heading font-bold text-brand-gold text-base sm:text-lg">MK</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-heading text-base sm:text-xl font-bold tracking-wider gold-gradient-text leading-none">MK PACKAGING</span>
-                        <span class="text-[8px] sm:text-[9px] text-gray-400 tracking-widest uppercase mt-0.5">Luxury Box Manufacturer</span>
-                    </div>
-                </a>
+<main>
+<section>
+  <div class="panel">
+    <h2><b>1</b> Upload the PO</h2>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload purchase order">
+      <strong>Drop one or more POs here, or tap to choose</strong>
+      <small>Several POs at once make one combined gate pass. PDF, scanned PDF, photo, Excel or Word (.docx)</small>
+    </div>
+    <input type="file" id="file" hidden multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.xlsx,.xls,.csv,.docx,image/*">
+    <input type="file" id="filePdf" hidden multiple accept="application/pdf,.pdf">
+    <input type="file" id="fileImg" hidden multiple accept="image/*">
+    <input type="file" id="fileCam" hidden accept="image/*" capture="environment">
+    <div class="pick">
+      <button type="button" data-pick="filePdf">📄 Upload PDF</button>
+      <button type="button" data-pick="fileImg">🖼️ Photo / Screenshot</button>
+      <button type="button" data-pick="fileCam">📷 Take photo</button>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <div id="status">The PO is read on this computer. Nothing is sent anywhere.</div>
+    <div class="row"><button type="button" id="addPoBtn" hidden>+ Add another PO to this gate pass</button><button class="link" id="sampleBtn" type="button">Try with a sample PO</button></div>
+    <details id="rawBox" hidden><summary>Show the text read from the PO</summary><pre id="raw"></pre></details>
+  </div>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
-                    <a href="#about" class="text-xs uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold transition-colors">About Us</a>
-                    <a href="#portfolio" class="text-xs uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold transition-colors">Portfolio</a>
-                    <a href="#process" class="text-xs uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold transition-colors">Our Process</a>
-                    <a href="#contact" class="text-xs uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold transition-colors">Contact</a>
-                </nav>
+  <div class="panel">
+    <h2><b>2</b> Check the details</h2>
+    <div class="two">
+      <div><label for="gpNo">Sr. No.</label><input id="gpNo"></div>
+      <div><label for="gpDate">Date</label><input id="gpDate" type="date"></div>
+    </div>
+    <label for="party">Party name</label><input id="party">
+    <label for="address">Party address (optional, not printed on the pad layout)</label><textarea id="address" rows="2"></textarea>
+    <div class="two">
+      <div><label for="poNo">PO no.</label><input id="poNo"></div>
+      <div><label for="poDate">PO date</label><input id="poDate"></div>
+      <div><label for="demand">Demand no.</label><input id="demand"></div>
+      <div><label for="vehicle">Vehicle / carrier</label><input id="vehicle" placeholder="e.g. Mill Van, LES-1234"></div>
+    </div>
+    <label for="orderRef">Order reference</label><input id="orderRef" placeholder="e.g. FOR ORDER NO-1602 SOCKS ALLIANCE">
+    <label for="remarks">Remarks</label><input id="remarks">
+  </div>
 
-                <!-- Actions -->
-                <div class="hidden md:flex items-center gap-3 lg:gap-4">
-                    <a href="https://wa.me/923218662496" target="_blank" class="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-brand-gold border border-brand-gold/30 rounded-full hover:bg-brand-gold/10 transition-all">
-                        <i class="fab fa-whatsapp text-sm text-green-500"></i>
-                        <span>03218662496</span>
-                    </a>
-                    <a href="#contact" class="gold-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider shadow-lg">
-                        Send Query
-                    </a>
-                </div>
+  <div class="panel">
+    <h2><b>3</b> Items going out (quantity only)</h2>
+    <div style="overflow-x:auto">
+    <table class="items"><thead><tr><th>Code</th><th style="width:55%">Particulars</th><th>Qty</th><th>Unit</th><th></th></tr></thead><tbody id="itemRows"></tbody></table>
+    </div>
+    <div class="row"><button type="button" id="addRow">+ Add item</button><button type="button" id="clearAll">Start new pass</button></div>
+  </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="text-gray-300 hover:text-brand-gold focus:outline-none p-2">
-                        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
+  <div class="panel">
+    <h2>Pad settings</h2>
+    <label for="coAddr">Address in the bottom band</label><input id="coAddr">
+    <div class="two">
+      <div><label for="prefix">Sr. No. prefix (optional)</label><input id="prefix"></div>
+      <div><label for="nextNo">Next Sr. No.</label><input id="nextNo" type="number" min="1"></div>
+    </div>
+    <label for="logo">Use your own logo image (optional)</label><input id="logo" type="file" accept="image/*">
+    <div class="row"><button class="link" type="button" id="noLogo">Back to the built-in logo</button></div>
+  </div>
 
-    <!-- Mobile Menu: Right-Side Slide-In Drawer -->
-    <div id="menu-overlay" class="fixed inset-0 z-[60] bg-black/70 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
-    <aside id="mobile-menu" aria-hidden="true" class="fixed top-0 right-0 bottom-0 z-[70] w-[78%] max-w-xs bg-brand-dark border-l border-brand-gold/30 shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-out md:hidden">
-        <div class="flex items-center justify-between px-5 h-16 border-b border-brand-gold/20">
-            <span class="font-heading text-sm font-bold tracking-widest gold-gradient-text">MENU</span>
-            <button id="mobile-menu-close" aria-label="Close navigation menu" class="text-gray-300 hover:text-brand-gold focus:outline-none p-2">
-                <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-            </button>
-        </div>
-        <nav class="flex-1 overflow-y-auto px-5 py-3">
-            <a href="#about" class="menu-item block py-3.5 text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold border-b border-white/5">About Us</a>
-            <a href="#portfolio" class="menu-item block py-3.5 text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold border-b border-white/5">Portfolio</a>
-            <a href="#process" class="menu-item block py-3.5 text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold border-b border-white/5">Our Process</a>
-            <a href="#contact" class="menu-item block py-3.5 text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-brand-gold">Contact</a>
-        </nav>
-        <div class="menu-footer px-5 pb-6 pt-3 flex flex-col gap-2.5 border-t border-brand-gold/10">
-            <a href="https://wa.me/923218662496" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 text-sm font-semibold text-brand-gold border border-brand-gold/30 rounded-xl">
-                <i class="fab fa-whatsapp text-green-500"></i>
-                <span>WhatsApp Direct</span>
-            </a>
-            <a href="#contact" class="gold-btn w-full py-3 rounded-xl text-center text-sm font-bold uppercase tracking-wider">
-                Send Query
-            </a>
-        </div>
-    </aside>
+  <div class="panel">
+    <h2>Saved gate passes</h2>
+    <ul class="hist" id="hist"></ul>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section class="relative pt-28 pb-16 sm:pt-40 sm:pb-28 lg:pt-48 lg:pb-36 overflow-hidden flex items-center justify-center min-h-[85vh] sm:min-h-[90vh]">
-        <canvas id="hero-canvas"></canvas>
+<section class="right">
+  <div class="previewhead">
+    <p>Live preview (pad size A5)</p>
+    <div class="row" style="margin:0">
+      <label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:500;color:var(--ink)"><input type="checkbox" id="twoCopies" style="width:auto" checked> Office + party copy</label>
+      <button id="printBtn" type="button">Print</button>
+      <button class="main" id="pdfBtn" type="button">Save as PDF</button>
+      <span id="shareBox" class="row" style="margin:0" hidden></span>
+    </div>
+  </div>
+  <div id="checks" class="checks" hidden></div>
+  <p id="pdfNote" class="note" hidden></p>
+  <div id="preview"></div>
+</section>
+</main>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full border border-brand-gold/40 bg-brand-dark/90 text-brand-gold text-[10px] sm:text-xs font-semibold tracking-widest uppercase mb-6 sm:mb-8 shadow-2xl backdrop-blur-sm">
-                <i class="fas fa-crown text-[10px] sm:text-xs text-brand-gold"></i> Premium Custom Packaging Solutions
-            </div>
-            
-            <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 sm:mb-8 leading-tight drop-shadow-2xl">
-                Architects of <br class="hidden sm:block">
-                <span class="gold-gradient-text">Luxury Packaging & Rigid Boxes</span>
-            </h1>
-            
-            <p class="max-w-3xl mx-auto text-gray-300 text-sm sm:text-lg lg:text-xl mb-8 sm:mb-12 font-light leading-relaxed drop-shadow-md px-2">
-                Elevate your brand with bespoke rigid cases, custom perfume boxes, luxury footwear packaging, and high-end corporate presentation boxes manufactured for global excellence.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 px-4 sm:px-0">
-                <a href="#portfolio" class="gold-btn px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm uppercase tracking-widest w-full sm:w-auto shadow-2xl">
-                    View Portfolio
-                </a>
-                <a href="https://wa.me/923218662496" target="_blank" class="px-8 sm:px-9 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-semibold text-gray-200 border border-brand-gold/40 hover:border-brand-gold hover:text-brand-gold transition-all w-full sm:w-auto bg-brand-dark/80 backdrop-blur-md">
-                    <i class="fab fa-whatsapp text-green-500 mr-2 text-base"></i> Direct WhatsApp Inquiry
-                </a>
-            </div>
-        </div>
-    </section>
+<div id="printArea"></div>
+<div class="howto" id="howto" hidden>
+  <p><b>Add Gate Pass to your Home Screen</b></p>
+  <p id="howtoText"></p>
+  <button type="button" id="howtoOk">OK</button>
+</div>
+<script>
+/* ---------- login and home-screen app ---------- */
+{
+  // username + password are checked against this fingerprint (SHA-256 of "username:password"), not stored as plain text
+  const AUTH = '391b36013d87461be6ca050b457282cae5f23afa17cb22f67097cd2c11a214c4';
+  const KEY = 'mi_gp_auth';
+  const get = s => { try { return s.getItem(KEY); } catch (e) { return null; } };
+  const isIn = () => get(localStorage) === AUTH || get(sessionStorage) === AUTH;
+  const lock = on => document.body.classList.toggle('locked', on);
+  lock(!isIn());
+  async function sha(t){
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = document.getElementById('lgBad'); bad.textContent = '';
+    try {
+      const h = await sha(document.getElementById('lgUser').value.trim().toLowerCase() + ':' + document.getElementById('lgPass').value);
+      if (h !== AUTH) { bad.textContent = 'Wrong username or password.'; return; }
+      try { (document.getElementById('lgKeep').checked ? localStorage : sessionStorage).setItem(KEY, AUTH); } catch (err) {}
+      document.getElementById('lgPass').value = '';
+      lock(false); document.dispatchEvent(new Event('gp-unlocked'));
+    } catch (err) { bad.textContent = 'Login needs the secure (https) link of the site.'; }
+  });
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+    lock(true);
+  });
 
-    <!-- About Section -->
-    <section id="about" class="py-16 sm:py-24 bg-brand-dark relative border-y border-brand-gold/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                <div>
-                    <span class="text-brand-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase block mb-2">Excellence in Packaging</span>
-                    <h2 class="font-heading text-2xl sm:text-4xl font-bold mb-4 sm:mb-6 gold-gradient-text">Crafting Impression That Lasts</h2>
-                    <p class="text-gray-400 text-xs sm:text-sm lg:text-base leading-relaxed mb-6">
-                        At <strong class="text-gray-200">MK Packaging</strong>, we specialize in high-end bespoke packaging solutions tailored for luxury markets worldwide. With precision structural engineering, hot foil stamping, and premium velvet/EVA foam inserts, we turn packaging into an unboxing experience.
-                    </p>
-                    <div class="grid grid-cols-2 gap-4 sm:gap-6 pt-2">
-                        <div class="border-l-2 border-brand-gold pl-3 sm:pl-4">
-                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-gray-100">100%</h3>
-                            <p class="text-[10px] sm:text-xs text-gray-400">Custom Dimensions & Foiling</p>
-                        </div>
-                        <div class="border-l-2 border-brand-gold pl-3 sm:pl-4">
-                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-gray-100">Global</h3>
-                            <p class="text-[10px] sm:text-xs text-gray-400">Export Readiness</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                    <div class="p-5 sm:p-6 bg-brand-card rounded-2xl border border-brand-gold/20">
-                        <i class="fas fa-gem text-brand-gold text-xl sm:text-2xl mb-3 sm:mb-4"></i>
-                        <h3 class="font-heading text-base sm:text-lg font-bold text-gray-200 mb-1 sm:mb-2">Perfume Boxes</h3>
-                        <p class="text-[11px] sm:text-xs text-gray-400">Custom rigid cases built for luxury fragrances with gold foil emblems.</p>
-                    </div>
-                    <div class="p-5 sm:p-6 bg-brand-card rounded-2xl border border-brand-gold/20">
-                        <i class="fas fa-briefcase text-brand-gold text-xl sm:text-2xl mb-3 sm:mb-4"></i>
-                        <h3 class="font-heading text-base sm:text-lg font-bold text-gray-200 mb-1 sm:mb-2">Corporate Boxes</h3>
-                        <p class="text-[11px] sm:text-xs text-gray-400">High-end executive gift packaging for banks and multinational brands.</p>
-                    </div>
-                    <div class="p-5 sm:p-6 bg-brand-card rounded-2xl border border-brand-gold/20">
-                        <i class="fas fa-shoe-prints text-brand-gold text-xl sm:text-2xl mb-3 sm:mb-4"></i>
-                        <h3 class="font-heading text-base sm:text-lg font-bold text-gray-200 mb-1 sm:mb-2">Footwear Cases</h3>
-                        <p class="text-[11px] sm:text-xs text-gray-400">Custom magnetic & lid-off shoe packaging engineered for high durability.</p>
-                    </div>
-                    <div class="p-5 sm:p-6 bg-brand-card rounded-2xl border border-brand-gold/20">
-                        <i class="fas fa-layer-group text-brand-gold text-xl sm:text-2xl mb-3 sm:mb-4"></i>
-                        <h3 class="font-heading text-base sm:text-lg font-bold text-gray-200 mb-1 sm:mb-2">Rigid Boardwork</h3>
-                        <p class="text-[11px] sm:text-xs text-gray-400">Heavyweight board construction with high durability and premium finish.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  // Add to Home Screen
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const btn = document.getElementById('installBtn'), howto = document.getElementById('howto');
+  let promptEvt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvt = e; if (!standalone) btn.hidden = false; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+  if (!standalone && ios) btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    if (promptEvt) { promptEvt.prompt(); const r = await promptEvt.userChoice; if (r.outcome === 'accepted') btn.hidden = true; promptEvt = null; return; }
+    document.getElementById('howtoText').textContent = ios
+      ? 'In Safari, tap the Share button (the square with an arrow ⬆), scroll down and tap "Add to Home Screen", then tap "Add".'
+      : 'Open the browser menu (⋮ at the top right) and tap "Add to Home screen" or "Install app".';
+    howto.hidden = false;
+  });
+  document.getElementById('howtoOk').addEventListener('click', () => { howto.hidden = true; });
+}
+</script>
 
-    <!-- Portfolio Showcase Section -->
-    <section id="portfolio" class="py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 sm:mb-16">
-                <span class="text-brand-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase block mb-2">Our Showcase</span>
-                <h2 class="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold gold-gradient-text">Featured Packaging Portfolio</h2>
-                <p class="text-gray-400 text-xs sm:text-base max-w-xl mx-auto mt-2 sm:mt-3 px-2">Explore our manufactured luxury boxes and custom rigid cases.</p>
-            </div>
+<script>
+/* PO reader: turns rows of cells (from PDF, photo, Excel, Word) into gate pass fields. No AI. */
+const POParser = (() => {
+  const OWN = /mustafa\s*impex/i;
+  const MON = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*';
+  const DATE = new RegExp('(\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{2,4}|\\d{4}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{1,2}|\\d{1,2}(?:st|nd|rd|th)?[\\s\\-]*' + MON + '[\\s\\-,.]*\\d{2,4}|' + MON + '\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4})', 'i');
+  const UNIT = /^(pcs?|pieces?|nos?|kgs?|grams?|gms?|mtrs?|meters?|metres?|ft|feet|inch(es)?|dozens?|dzn?|sets?|boxes|box|ctns?|cartons?|bags?|rolls?|pkts?|packets?|packs?|bundles?|sheets?|reams?|ltrs?|litres?|liters?|units?|each|ea|pairs?|lots?|tons?|mt|bottles?|cans?|drums?|yards?|yds?)\.?$/i;
+  const NUM = /^(?:rs\.?|pkr|usd|\$|£|€)?\(?-?\d[\d,]*(?:\.\d+)?\)?\/?-?$/i;
+  const GLUED = /^(\d[\d,]*(?:\.\d+)?)([a-z]+)\.?$/i;
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                
-                <!-- Card 1 -->
-                <div class="portfolio-card bg-brand-card rounded-2xl overflow-hidden p-3" data-tilt data-tilt-max="10" data-tilt-speed="400">
-                    <div class="card-img-wrapper">
-                        <img src="Custom-Perfume-Box-with-Insert.jpg" alt="Perfume Rigid Box" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center\'><i class=\'fas fa-box-open text-3xl text-brand-gold/40 mb-2\'></i><span class=\'text-xs text-gray-500 font-mono\'>Custom-Perfume-Box-with-Insert.jpg</span></div>';">
-                    </div>
-                    <div class="p-4 sm:p-5">
-                        <span class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-widest font-bold block mb-1">Fragrance Line</span>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-100">Luxury Perfume Rigid Box</h3>
-                        <p class="text-xs text-gray-400 mt-2">Gold hot foil stamping on matte black textured rigid board with magnetic side seal.</p>
-                    </div>
-                </div>
+  const clean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  const rowText = r => r.cells.map(c => c.t).filter(t => clean(t)).join('   ');
+  const nonEmpty = r => r.cells.filter(c => clean(c.t));
+  const digits = s => (s.match(/\d/g) || []).length;
 
-                <!-- Card 2 -->
-                <div class="portfolio-card bg-brand-card rounded-2xl overflow-hidden p-3" data-tilt data-tilt-max="10" data-tilt-speed="400">
-                    <div class="card-img-wrapper">
-                        <img src="burgundy-velvet-box-with-satin-interior-16.5x18-in.jpg" alt="Velvet Interior Box" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center\'><i class=\'fas fa-box-open text-3xl text-brand-gold/40 mb-2\'></i><span class=\'text-xs text-gray-500 font-mono\'>burgundy-velvet-box-with-satin-interior-16.5x18-in.jpg</span></div>';">
-                    </div>
-                    <div class="p-4 sm:p-5">
-                        <span class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-widest font-bold block mb-1">Premium Interior</span>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-100">Velvet Cavity Presentation Box</h3>
-                        <p class="text-xs text-gray-400 mt-2">Inside gold typography printing with custom-cut velvet insert for secure bottle placement.</p>
-                    </div>
-                </div>
+  function kindOf(h) {
+    const s = clean(h).toLowerCase();
+    if (/^(s\.? ?no\.?|sr\.? ?(no\.?|#)?|s ?#|sl\.? ?no\.?|#|no\.?|sno|srno|serial( no\.?)?)$/.test(s)) return 'sr';
+    if (/\b(code|sku|part ?no|hs ?code|article ?no)\b/.test(s)) return 'code';
+    if (/\b(dmnd|demand|indent)/.test(s)) return 'dmnd';
+    if (/^dated?$/.test(s)) return 'date';
+    if (/\b(qty|q'ty|quantity|quan|qnty|qnt)\b/.test(s)) return 'qty';
+    if (/\b(rate|price|cost)\b/.test(s)) return 'rate';
+    if (/\b(uom|u\/m|unit|units)\b/.test(s)) return 'unit';
+    if (/\b(amount|value|total|amt)\b/.test(s)) return 'amount';
+    if (/\b(description|descriptions|particulars?|item|items|item name|product|products|material|materials|goods|article|details|specification|name)\b/.test(s)) return 'desc';
+    if (/\b(size|dimensions?)\b/.test(s)) return 'size';
+    if (/\b(colou?r)\b/.test(s)) return 'color';
+    if (/\b(remarks?|notes?)\b/.test(s)) return 'remarks';
+    if (/\b(tax|gst|discount|disc)\b/.test(s)) return 'amount2';
+    return 'other';
+  }
+  const HTOK = /(s\.?\s?no\.?|sr\.?\s?(?:no\.?|#)?|s\s?#|item\s*code|code|sku|description|particulars?|item\s*name|items?|products?|materials?|goods|article|details|qty|q'ty|quantity|unit\s*price|unit\s*rate|rate|price|uom|units?|amount|value|total|size|colou?r|remarks?|tax|gst)/gi;
 
-                <!-- Card 3 -->
-                <div class="portfolio-card bg-brand-card rounded-2xl overflow-hidden p-3" data-tilt data-tilt-max="10" data-tilt-speed="400">
-                    <div class="card-img-wrapper">
-                        <img src="custom-corporate-gift-boxes.webp" alt="Corporate Gift Box" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center\'><i class=\'fas fa-box-open text-3xl text-brand-gold/40 mb-2\'></i><span class=\'text-xs text-gray-500 font-mono\'>custom-corporate-gift-boxes.webp</span></div>';">
-                    </div>
-                    <div class="p-4 sm:p-5">
-                        <span class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-widest font-bold block mb-1">Executive Series</span>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-100">Corporate Executive Box</h3>
-                        <p class="text-xs text-gray-400 mt-2">Custom silver/gold logo foil embossing designed for corporate client presentation sets.</p>
-                    </div>
-                </div>
+  function headerKinds(r) {
+    const ne = nonEmpty(r);
+    if (ne.length >= 3) return { cells: ne, list: ne.map(c => kindOf(c.t)) };
+    const list = [];
+    (rowText(r).match(HTOK) || []).forEach(t => { const k = kindOf(t); if (list[list.length - 1] !== k) list.push(k); });
+    return { cells: null, list };
+  }
+  const isHeader = (k, txt) => k.includes('qty') && (k.includes('desc') || new Set(k).size >= 4) && digits(txt) < 4;
 
-                <!-- Card 4 -->
-                <div class="portfolio-card bg-brand-card rounded-2xl overflow-hidden p-3" data-tilt data-tilt-max="10" data-tilt-speed="400">
-                    <div class="card-img-wrapper">
-                        <img src="retail-display-boxes.jpg" alt="Retail Display Box" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center\'><i class=\'fas fa-box-open text-3xl text-brand-gold/40 mb-2\'></i><span class=\'text-xs text-gray-500 font-mono\'>counter-display-box.jpg</span></div>';">
-                    </div>
-                    <div class="p-4 sm:p-5">
-                        <span class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-widest font-bold block mb-1">Retail Showcase</span>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-100">Custom Retail Display Box</h3>
-                        <p class="text-xs text-gray-400 mt-2">High-impact point-of-sale display packaging engineered for countertop product visibility.</p>
-                    </div>
-                </div>
+  const STOP = /^(amount\s*:|total\s*value|sub\s*-?\s*total|grand\s*total|g\.?\s*total|net\s*(total|amount|payable)|total\b|amount\s*in\s*words|in\s*words|rupees\b|terms|conditions|note\s*:|notes\s*:|remarks?\s*:|special\s*instructions|sales\s*tax|gst\b|tax\b|discount|freight|prepared\s*by|checked\s*by|approved\s*by|authori[sz]ed|signature|payment|delivery\s*terms|thank)/i;
+  function isStop(r) {
+    const first = nonEmpty(r).map(c => clean(c.t)).find(t => !NUM.test(t) && !/^\d{1,3}[.)]?$/.test(t));
+    return !!first && STOP.test(first);
+  }
 
-                <!-- Card 5 -->
-                <div class="portfolio-card bg-brand-card rounded-2xl overflow-hidden p-3" data-tilt data-tilt-max="10" data-tilt-speed="400">
-                    <div class="card-img-wrapper">
-                        <img src="Custom-printed-Shoe-Boxes.webp" alt="Custom Shoe Box" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center\'><i class=\'fas fa-box-open text-3xl text-brand-gold/40 mb-2\'></i><span class=\'text-xs text-gray-500 font-mono\'>magnetic-shoebox.jpg</span></div>';">
-                    </div>
-                    <div class="p-4 sm:p-5">
-                        <span class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-widest font-bold block mb-1">Footwear & Sneakers</span>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-100">Luxury Custom Shoe Box</h3>
-                        <p class="text-xs text-gray-400 mt-2">High-strength rigid board construction with custom foil stamping for premium footwear brands.</p>
-                    </div>
-                </div>
+  function assign(r, hcells) {
+    const out = hcells.map(() => []);
+    for (const c of nonEmpty(r)) {
+      const w = c.x1 - c.x0, isN = NUM.test(clean(c.t));
+      const p = isN ? (c.x0 + c.x1) / 2 : c.x0 + Math.min(w / 2, 40);
+      let best = 0, bd = Infinity;
+      hcells.forEach((h, j) => {
+        const d = p < h.x0 ? h.x0 - p : p > h.x1 ? p - h.x1 : 0;
+        const dd = d * 1000 + Math.abs(p - (h.x0 + h.x1) / 2);
+        if (dd < bd) { bd = dd; best = j; }
+      });
+      out[best].push(clean(c.t));
+    }
+    return out.map(a => a.join(' '));
+  }
 
-                <!-- Card 6 -->
-                <div class="portfolio-card bg-brand-card rounded-2xl overflow-hidden p-3" data-tilt data-tilt-max="10" data-tilt-speed="400">
-                    <div class="card-img-wrapper">
-                        <img src="images (1).jpg" alt="Confectionery Sweets Box" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center\'><i class=\'fas fa-box-open text-3xl text-brand-gold/40 mb-2\'></i><span class=\'text-xs text-gray-500 font-mono\'>mithai-sweet-box.jpg</span></div>';">
-                    </div>
-                    <div class="p-4 sm:p-5">
-                        <span class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-widest font-bold block mb-1">Festive & Sweets</span>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-100">Luxury Sweets & Dry Fruit Box</h3>
-                        <p class="text-xs text-gray-400 mt-2">Royal rigid partition box decorated with gold foil damask artwork for celebratory gifting.</p>
-                    </div>
-                </div>
+  function splitQty(v) {
+    v = clean(v);
+    const m = v.match(/^(-?\d[\d,]*(?:\.\d+)?)\s*([a-z.]*)$/i);
+    if (m) return { qty: m[1], unit: m[2].replace(/\.$/, '') };
+    return { qty: v, unit: '' };
+  }
 
-            </div>
-        </div>
-    </section>
+  function fromCells(r, hk) {
+    const vals = assign(r, hk.cells), get = k => vals.filter((v, i) => hk.list[i] === k && v).join(' ');
+    let desc = get('desc');
+    const extra = [get('size') && 'Size: ' + get('size'), get('color') && 'Colour: ' + get('color')].filter(Boolean);
+    if (!desc && get('code')) desc = get('code');
+    if (extra.length) desc = [desc, ...extra].filter(Boolean).join(' – ');
+    const q = splitQty(get('qty'));
+    return { code: get('code') && get('desc') ? get('code') : '', dmnd: (get('dmnd').match(/\d+/) || [''])[0], desc: clean(desc), qty: q.qty, unit: get('unit') || q.unit };
+  }
 
-    <!-- Manufacturing Process Section -->
-    <section id="process" class="py-16 sm:py-24 bg-brand-dark border-y border-brand-gold/20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 sm:mb-16">
-                <span class="text-brand-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase block mb-2">Precision Workflow</span>
-                <h2 class="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold gold-gradient-text">Our Manufacturing Process</h2>
-                <p class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto mt-2 sm:mt-3 px-2">From raw structural board cutting to final gold hot foil stamping and velvet lining.</p>
-            </div>
+  function fromLine(txt, kinds) {
+    let s = clean(txt);
+    const lead = s.match(/^(\d{1,3})[.):\-]?\s+(?=\S)/);
+    if (lead && (kinds[0] === 'sr' || /^\d{1,3}[.)]?\s+[A-Za-z]/.test(s))) s = s.slice(lead[0].length);
+    const di = kinds.indexOf('desc');
+    const toks = s.split(' ');
+    const isNumTok = t => NUM.test(t) || (GLUED.test(t) && UNIT.test(t.match(GLUED)[2]));
+    const isUnitTok = t => UNIT.test(t);
+    let qtyBefore = '';
+    if (di > 0 && kinds.slice(0, di).includes('qty')) {
+      const i = toks.findIndex(isNumTok);
+      if (i >= 0 && i < 2) { qtyBefore = toks.splice(i, 1)[0]; if (toks[i] && isUnitTok(toks[i])) qtyBefore += ' ' + toks.splice(i, 1)[0]; }
+    }
+    let k = toks.length;
+    while (k > 0 && (isNumTok(toks[k - 1]) || isUnitTok(toks[k - 1]) || toks[k - 1] === '-')) k--;
+    let tail = toks.slice(k);
+    const numKinds = (di >= 0 ? kinds.slice(di + 1) : kinds).filter(x => ['qty', 'rate', 'amount', 'amount2'].includes(x));
+    const expected = Math.max(numKinds.length, 1);
+    let qpos = Math.max(numKinds.indexOf('qty'), 0);
+    let numCount = tail.filter(isNumTok).length;
+    // numbers beyond the expected columns belong to the description (sizes etc.)
+    while (numCount > expected && tail.length) {
+      const t = tail.shift(); k++;
+      if (isNumTok(t)) numCount--;
+      while (tail.length && isUnitTok(tail[0]) && !isNumTok(tail[0]) && numCount > expected) { tail.shift(); k++; }
+    }
+    // trailing unit words with no number before them stay in the description
+    while (tail.length && !isNumTok(tail[0])) { tail.shift(); k++; }
+    const desc = toks.slice(0, k).join(' ');
+    const nums = [], units = [];
+    tail.forEach(t => {
+      const g = t.match(GLUED);
+      if (g && UNIT.test(g[2])) { nums.push(g[1]); units.push(g[2]); }
+      else if (NUM.test(t)) nums.push(t);
+      else if (UNIT.test(t)) units.push(t.replace(/\.$/, ''));
+    });
+    if (qtyBefore) { const q = splitQty(qtyBefore); return { desc, qty: q.qty, unit: q.unit || units[0] || '' }; }
+    if (!nums.length) return { desc, qty: '', unit: '' };
+    if (nums.length < expected) qpos = Math.min(qpos, nums.length - 1);
+    return { desc, qty: nums[qpos] || nums[0], unit: units[0] || '' };
+  }
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-                <div class="p-6 sm:p-8 bg-brand-card rounded-2xl border border-brand-gold/20 relative">
-                    <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-gold/20 absolute top-4 right-6">01</div>
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-lg sm:text-xl mb-5 sm:mb-6">
-                        <i class="fas fa-drafting-compass"></i>
-                    </div>
-                    <h3 class="font-heading text-base sm:text-lg font-bold text-gray-100 mb-2">Structural Design</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Exact dimension mapping, die-line creation, and prototype testing for secure product fit.</p>
-                </div>
+  /* ---- position-based table reader (scans/photos/PDFs with word positions) ---- */
+  const JUNK = /^[|‘’'`{}\[\]_~—–\-.:;,/\\]+$/;
+  const fixWord = t => t.replace(/[|‘’`{}]/g, '').replace(/^NIA$/, 'N/A').replace(/^p[ec]{1,2}s\.?$/i, 'pcs').replace(/^([A-Z]{3,})\.$/, '$1');
+  const fixQty = q => { q = clean(q).replace(/[^\d.,]/g, ''); return q.replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1'); };
+  function headerCols(words) {
+    const ws = words.filter(w => !JUNK.test(clean(w.t)));
+    const cols = [];
+    for (let i = 0; i < ws.length; i++) {
+      let t = clean(ws[i].t), x0 = ws[i].x0, x1 = ws[i].x1;
+      const n = ws[i + 1] ? clean(ws[i + 1].t) : '';
+      if (n && (/^item$/i.test(t) && /^(code|description|desc\.?|name|no\.?|#)$/i.test(n) || /^unit$/i.test(t) && /^(price|rate|cost)$/i.test(n) ||
+          /^(s|sr|sl)\.?$/i.test(t) && /^(no\.?|#)$/i.test(n) || /^(excl|incl|s)\.?$/i.test(t))) { t += ' ' + n; x1 = ws[i + 1].x1; i++; }
+      cols.push({ kind: kindOf(t), x0, x1 });
+    }
+    return cols.sort((a, b) => a.x0 - b.x0);
+  }
+  function wordTable(rows, h) {
+    const cols = headerCols(rows[h].words), kinds = cols.map(c => c.kind);
+    if (!kinds.includes('qty')) return null;
+    const colOf = w => { const c = (w.x0 + w.x1) / 2; for (let j = 0; j < cols.length - 1; j++) if (c < (cols[j].x1 + cols[j + 1].x0) / 2) return j; return cols.length - 1; };
+    const hasCode = kinds.includes('code'), items = [];
+    let cur = null;
+    for (let i = h + 1; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r.words || !r.words.length) continue;
+      if (isStop(r)) break;
+      const ws = r.words.filter(w => !JUNK.test(clean(w.t)));
+      if (!cur && !digits(rowText(r)) && ws.filter(w => kindOf(w.t) !== 'other').length >= 2) continue; // 2nd header line
+      const by = {};
+      ws.forEach(w => {
+        let k = kinds[colOf(w)];
+        // words with no digits that slip into a number column belong to the description
+        if (['dmnd', 'sr', 'date'].includes(k) && !/\d/.test(w.t) && kinds.includes('desc')) k = 'desc';
+        (by[k] = by[k] || []).push(fixWord(clean(w.t)));
+      });
+      const g = k => clean((by[k] || []).join(' '));
+      const code = g('code'), qty = g('qty');
+      const codeOK = hasCode && /^[A-Z]{0,6}[-\s]?\d{2,}[A-Z0-9\-]*$/i.test(code);
+      if (codeOK || /^\d/.test(qty)) {
+        const q = splitQty(qty);
+        cur = { _row: rowText(r), code: codeOK ? code : '', dmnd: (g('dmnd').match(/\d+/) || [''])[0], desc: g('desc'), qty: fixQty(q.qty), unit: fixWord(g('unit') || q.unit) };
+        items.push(cur);
+      } else if (cur && g('desc')) {
+        cur.desc = clean(cur.desc + ' ' + g('desc'));
+        if (!cur.unit && g('unit')) cur.unit = fixWord(g('unit'));
+      }
+    }
+    return items.filter(it => it.desc || it.code);
+  }
 
-                <div class="p-6 sm:p-8 bg-brand-card rounded-2xl border border-brand-gold/20 relative">
-                    <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-gold/20 absolute top-4 right-6">02</div>
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-lg sm:text-xl mb-5 sm:mb-6">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <h3 class="font-heading text-base sm:text-lg font-bold text-gray-100 mb-2">Rigid Board Cutting</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Heavyweight premium grayboard precision V-grooving and corner taping for sharp edges.</p>
-                </div>
-
-                <div class="p-6 sm:p-8 bg-brand-card rounded-2xl border border-brand-gold/20 relative">
-                    <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-gold/20 absolute top-4 right-6">03</div>
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-lg sm:text-xl mb-5 sm:mb-6">
-                        <i class="fas fa-stamp"></i>
-                    </div>
-                    <h3 class="font-heading text-base sm:text-lg font-bold text-gray-100 mb-2">Hot Foil & Finishing</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">High-pressure metallic gold/silver foil stamping with soft-touch matte lamination.</p>
-                </div>
-
-                <div class="p-6 sm:p-8 bg-brand-card rounded-2xl border border-brand-gold/20 relative">
-                    <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-gold/20 absolute top-4 right-6">04</div>
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-lg sm:text-xl mb-5 sm:mb-6">
-                        <i class="fas fa-box-check"></i>
-                    </div>
-                    <h3 class="font-heading text-base sm:text-lg font-bold text-gray-100 mb-2">Interior Fitting & Audit</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Custom EVA foam cavity insertion, magnetic seal verification, and export quality inspection.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 sm:py-24 relative">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-card p-6 sm:p-10 lg:p-12 rounded-3xl border border-brand-gold/30 text-center relative overflow-hidden shadow-2xl">
-                <span class="text-brand-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase block mb-2">Direct Contact</span>
-                <h2 class="font-heading text-2xl sm:text-4xl font-bold gold-gradient-text mb-3 sm:mb-4">Request a Manufacturer Quote</h2>
-                <p class="text-gray-400 text-xs sm:text-sm max-w-md mx-auto mb-6 sm:mb-8">Send your requirements directly to our export team or chat live via WhatsApp.</p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8 sm:mb-10 text-left">
-                    <a href="https://wa.me/923218662496" target="_blank" class="p-3.5 sm:p-4 bg-brand-dark/80 rounded-xl border border-brand-gold/20 flex items-center gap-3 sm:gap-4 hover:border-brand-gold transition-colors">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-green-500/10 border border-green-500/30 flex items-center justify-center text-green-400 text-lg sm:text-xl shrink-0">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <span class="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-wider block">WhatsApp Direct</span>
-                            <span class="text-xs sm:text-sm font-bold text-gray-200">03218662496</span>
-                        </div>
-                    </a>
-
-                    <a href="mailto:shaan_khalid@hotmail.com" class="p-3.5 sm:p-4 bg-brand-dark/80 rounded-xl border border-brand-gold/20 flex items-center gap-3 sm:gap-4 hover:border-brand-gold transition-colors">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-lg sm:text-xl shrink-0">
-                            <i class="far fa-envelope"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <span class="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-wider block">Email Official</span>
-                            <span class="text-xs sm:text-sm font-bold text-gray-200 truncate block">shaan_khalid@hotmail.com</span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Success Message (hidden until the query is sent) -->
-                <div id="query-success" class="hidden success-pop py-8 sm:py-10 px-2" role="status" aria-live="polite">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-green-500/10 border border-green-500/40 flex items-center justify-center text-green-400 text-3xl sm:text-4xl mb-5">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    <h3 class="font-heading text-xl sm:text-3xl font-bold gold-gradient-text mb-3">Thank You!</h3>
-                    <p class="text-gray-200 text-sm sm:text-lg font-semibold mb-2">We have received your query.</p>
-                    <p class="text-gray-400 text-xs sm:text-base max-w-md mx-auto mb-6">We will get back to you within <span class="text-brand-gold font-bold">2 hours</span>.</p>
-                    <button type="button" id="send-another-btn" class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-brand-gold border border-brand-gold/40 hover:bg-brand-gold/10 transition-all">
-                        Send Another Query
-                    </button>
-                </div>
-
-                <!-- Error Message -->
-                <div id="query-error" class="hidden mb-4 p-3 sm:p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-xs sm:text-sm text-left" role="alert">
-                    Sorry, your query could not be sent. Please try again or contact us directly on
-                    <a href="https://wa.me/923218662496" target="_blank" class="underline font-semibold text-brand-gold">WhatsApp</a>.
-                </div>
-
-                <!-- Query Form: sends data directly to email in the background (no mail app opens) -->
-                <form id="query-form" class="space-y-3 sm:space-y-4 text-left">
-                    <!-- Honeypot (spam protection, keep hidden) -->
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                        <div>
-                            <label class="block text-[11px] sm:text-xs font-medium text-gray-400 mb-1">Your Name</label>
-                            <input type="text" name="Name" required placeholder="Full Name" class="w-full bg-brand-dark border border-gray-800 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-gold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] sm:text-xs font-medium text-gray-400 mb-1">Company / Brand</label>
-                            <input type="text" name="Company" placeholder="Company Name" class="w-full bg-brand-dark border border-gray-800 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-gold">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                        <div>
-                            <label class="block text-[11px] sm:text-xs font-medium text-gray-400 mb-1">Phone / WhatsApp</label>
-                            <input type="tel" name="Phone" required placeholder="e.g. 0300 1234567" class="w-full bg-brand-dark border border-gray-800 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-gold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] sm:text-xs font-medium text-gray-400 mb-1">Your Email</label>
-                            <input type="email" name="email" placeholder="you@example.com" class="w-full bg-brand-dark border border-gray-800 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-gold">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] sm:text-xs font-medium text-gray-400 mb-1">Message / Requirements</label>
-                        <textarea name="Message" rows="4" required placeholder="Describe your box dimensions, foil type, quantity..." class="w-full bg-brand-dark border border-gray-800 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-gold"></textarea>
-                    </div>
-                    <button type="submit" id="query-submit-btn" class="gold-btn w-full py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider font-bold">
-                        Send Query
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-brand-black border-t border-brand-gold/20 py-12 sm:py-16 text-gray-400 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10 sm:mb-12">
-                <div class="space-y-3 sm:space-y-4">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-brand-gold/40 flex items-center justify-center bg-brand-dark">
-                            <span class="font-heading font-bold text-brand-gold text-xs sm:text-sm">MK</span>
-                        </div>
-                        <span class="font-heading text-base sm:text-lg font-bold gold-gradient-text">MK PACKAGING</span>
-                    </div>
-                    <p class="text-gray-500 leading-relaxed text-[11px]">
-                        Leading luxury rigid packaging and custom box manufacturer. Specializing in high-end hot foil stamping, velvet cavities, and export quality presentation boxes.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="font-heading text-xs sm:text-sm font-bold text-gray-200 uppercase tracking-widest mb-3 sm:mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#about" class="hover:text-brand-gold transition-colors text-[11px] sm:text-xs">About Our Factory</a></li>
-                        <li><a href="#portfolio" class="hover:text-brand-gold transition-colors text-[11px] sm:text-xs">Bespoke Box Portfolio</a></li>
-                        <li><a href="#process" class="hover:text-brand-gold transition-colors text-[11px] sm:text-xs">Production Process</a></li>
-                        <li><a href="#contact" class="hover:text-brand-gold transition-colors text-[11px] sm:text-xs">Request Factory Quote</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-heading text-xs sm:text-sm font-bold text-gray-200 uppercase tracking-widest mb-3 sm:mb-4">Box Categories</h4>
-                    <ul class="space-y-2 text-[11px] sm:text-xs">
-                        <li class="hover:text-brand-gold transition-colors">Perfume & Fragrance Rigid Boxes</li>
-                        <li class="hover:text-brand-gold transition-colors">Corporate Executive Presentation Boxes</li>
-                        <li class="hover:text-brand-gold transition-colors">Luxury Footwear & Shoe Boxes</li>
-                        <li class="hover:text-brand-gold transition-colors">Custom Sweets & Dry Fruit Rigid Boxes</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-heading text-xs sm:text-sm font-bold text-gray-200 uppercase tracking-widest mb-3 sm:mb-4">Contact Info</h4>
-                    <ul class="space-y-2.5 text-[11px] sm:text-xs">
-                        <li class="flex items-center gap-2.5">
-                            <i class="fab fa-whatsapp text-green-500 text-sm"></i>
-                            <span class="text-gray-300">03218662496</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="far fa-envelope text-brand-gold text-sm"></i>
-                            <span class="text-gray-300">shaan_khalid@hotmail.com</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fas fa-globe text-brand-gold text-sm"></i>
-                            <span class="text-gray-300">Global Export Services</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-6 sm:pt-8 border-t border-gray-900 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] sm:text-[11px] text-gray-500">
-                <p>© 2026 MK Packaging. All Rights Reserved.</p>
-                <p class="text-brand-gold/70 font-semibold">Custom Luxury Packaging Manufacturer</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- HERO 3D MAGNETIC CLOSING BOX CANVAS ANIMATION SCRIPT -->
-    <script>
-        const heroCanvas = document.getElementById('hero-canvas');
-        const hCtx = heroCanvas.getContext('2d');
-
-        function resizeHero() {
-            heroCanvas.width = heroCanvas.parentElement.clientWidth;
-            heroCanvas.height = heroCanvas.parentElement.clientHeight;
+  /* ---- item-code anchored reader: rows that start with a code like PM-3001 ---- */
+  const ENDROW = /\b(thousand|hundred|lac|lakh|million|only|total\s*value|amount|remarks|delivery\s*date|bill\s*to|carrier|document)\b/i;
+  const CODE = /^[A-Z]{1,6}-?\d{2,}[A-Z0-9\-]*$/;
+  const DATEISH = /^\d{1,2}[-.:\/]\d{1,2}[-.:\/]\d{2,4}$/;
+  function codeAnchored(rows) {
+    const items = []; let cur = null;
+    for (const r of rows) {
+      const toks = (r.words ? r.words.map(w => clean(w.t)) : rowText(r).split(/\s+/))
+        .map(t => t.replace(/^[|‘’'`"\[\](){}]+|[|‘’'`"!\[\](){}]+$/g, '')).filter(t => t && !JUNK.test(t));
+      if (!toks.length) continue;
+      for (let j = toks.length - 2; j >= 0; j--) if (/^\d[\d,]*$/.test(toks[j]) && /^0{3,4}$/.test(toks[j + 1])) toks.splice(j, 2, toks[j] + '.' + toks[j + 1]);
+      const nnum = toks.filter(t => NUM.test(t)).length;
+      if (CODE.test(toks[0]) && nnum >= 2) {
+        let i = 1, dmnd = '';
+        if (/^\d{1,6}$/.test(toks[i] || '')) dmnd = toks[i++];
+        const after = ix => ix >= i;
+        let qi = toks.findIndex((t, ix) => after(ix) && /^\d[\d,]*\.\d{3}$/.test(t));           // quantities are printed like 129.000
+        if (qi < 0) qi = toks.findIndex((t, ix) => ix > i && NUM.test(t) && UNIT.test(fixWord(toks[ix - 1])));
+        if (qi < 0) qi = toks.findIndex((t, ix) => after(ix) && NUM.test(t) && /[.,]/.test(t));
+        if (qi < 0) { cur = null; continue; }
+        const before = toks.slice(i, qi).map(fixWord);
+        let unit = '';
+        if (before.length > 1 && UNIT.test(before[before.length - 1])) unit = before.pop();
+        let qty = fixQty(toks[qi]);
+        // cross-check with the PO's own maths: quantity = amount / rate (rate has 4 decimals, amount 2)
+        const val = t => parseFloat(String(t).replace(/,/g, ''));
+        const ri = toks.findIndex((t, ix) => ix > qi && /^\d[\d,]*\.\d{4}$/.test(t));
+        const ai = ri > 0 ? toks.findIndex((t, ix) => ix > ri && /^\d[\d,]*\.\d{2}$/.test(t)) : -1;
+        if (ri > 0 && ai > 0 && val(toks[ri]) > 0) {
+          const q = val(toks[ai]) / val(toks[ri]), rq = Math.round(q);
+          if (rq > 0 && Math.abs(q - rq) < 0.02 && String(rq) !== qty.replace(/,/g, '')) qty = String(rq);
         }
-        window.addEventListener('resize', resizeHero);
-        resizeHero();
+        const money = toks.filter((t, ix) => ix > qi && /^\d[\d,]*\.\d{2}$/.test(t));
+        cur = { code: toks[0], dmnd, desc: before.join(' '), unit, qty, _row: toks.join(' '),
+          rate: ri > 0 ? val(toks[ri]) : null, excl: ai > 0 ? val(toks[ai]) : null, amt: money.length ? val(money[money.length - 1]) : null };
+        items.push(cur);
+      } else if (cur) {
+        if (isStop(r) || ENDROW.test(toks.join(' '))) break;
+        const t = toks.slice();
+        if (DATEISH.test(t[0])) t.shift();
+        if (t.filter(x => NUM.test(x)).length >= 2) { cur = null; continue; }
+        cur.desc = clean(cur.desc + ' ' + t.map(fixWord).join(' '));
+      }
+    }
+    const pm = items.filter(it => /^PM-/.test(it.code)).length;
+    items.forEach(it => { const m = it.code.match(/^P[MN]?-?(\d{3,5})$/i); if (pm && m) it.code = 'PM-' + m[1]; });
+    return items.filter(it => it.qty);
+  }
 
-        let heroAngle = 0;
-        let lidProgress = 0; // 0 = completely closed tight, 1 = fully open
-        let lidOpening = true;
-        let colorHue = 0;
+  function extractItems(rows) {
+    let h = -1, hk = null;
+    for (let i = 0; i < rows.length; i++) {
+      const k = headerKinds(rows[i]);
+      if (isHeader(k.list, rowText(rows[i]))) { h = i; hk = k; break; }
+    }
+    const coded = codeAnchored(rows);
+    if (coded.length) return { items: coded, headerFound: !!hk };
+    if (hk && rows[h].words) {
+      const w = wordTable(rows, h);
+      if (w && w.length) return { items: w, headerFound: true };
+    }
+    const items = [];
+    const kinds = hk ? hk.list : ['sr', 'desc', 'qty', 'rate', 'amount'];
+    let lastWasItem = false;
+    for (let i = h + 1; i < rows.length; i++) {
+      const r = rows[i], txt = rowText(r).trim();
+      if (!txt) { lastWasItem = false; continue; }
+      if (hk && isStop(r)) break;
+      if (!hk) {
+        if (!/^\s*\d{1,3}[.)\-]?\s+[A-Za-z(]/.test(txt.replace(/\s{3,}/g, ' '))) { lastWasItem = false; continue; }
+      }
+      let it = null;
+      if (hk && hk.cells && nonEmpty(r).length >= 2) it = fromCells(r, hk);
+      if (!it || !it.desc || !it.qty) {
+        const l = fromLine(txt, kinds);
+        if (!it || (l.qty && !it.qty) || (!it.desc && l.desc)) it = l;
+      }
+      if (!/[a-z]/i.test(it.desc)) it.desc = '';
+      if (it.desc && it.qty) { it.qty = fixQty(it.qty) || it.qty; it._row = txt; items.push(it); lastWasItem = true; continue; }
+      if (it.desc && !it.qty && !digits(txt.replace(/\d+\s*(x|\*)\s*\d+/gi, '')) || (it.desc && !it.qty && hk)) {
+        if (items.length && lastWasItem && it.desc.length < 90 && !/:/.test(it.desc)) { items[items.length - 1].desc += ' ' + it.desc; continue; }
+      }
+      lastWasItem = false;
+    }
+    return { items, headerFound: !!hk };
+  }
 
-        function drawHeroBox() {
-            hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+  const LABEL_CUT = /\s{3,}|\b(vendor|supplier|date|p\.?\s?o\.?\s*(no|#|number)|ship\s*to|bill\s*to|deliver\w*\s*to|phone|ph|tel|cell|mobile|ntn|strn|s\.?t\.?r\.?n|gst\s*no|email|e-mail|fax|contact)\b\s*[:#.]/i;
+  const cutAt = s => { const m = s.slice(1).search(LABEL_CUT); return clean(m >= 0 ? s.slice(0, m + 1) : s).replace(/^[:\-–\s]+|[,:\-–\s]+$/g, ''); };
 
-            const cx = heroCanvas.width / 2;
-            const cy = heroCanvas.height / 2 + 15;
-            
-            // Dynamic responsive scaling for canvas box
-            const minDim = Math.min(heroCanvas.width, heroCanvas.height);
-            const size = heroCanvas.width < 640 ? minDim * 0.28 : minDim * 0.22;
-            const boxH = size * 0.65;
+  function findPO(lines) {
+    const res = [
+      /\b(?:P\.?\s?O\.?|Purchase\s*Order)\s*(?:No\.?|Number|Num|#|Ref(?:erence)?\.?)?\s*[:#.\-]?\s*([A-Z0-9][A-Z0-9\-\/_.]*\d[A-Z0-9\-\/_]*)/i,
+      /\bOrder\s*(?:No\.?|Number|#|Ref\.?)\s*[:#.\-]?\s*([A-Z0-9][A-Z0-9\-\/_.]*\d[A-Z0-9\-\/_]*)/i,
+    ];
+    for (const re of res) for (let i = 0; i < lines.length; i++) {
+      const m = lines[i].match(re);
+      if (m && !DATE.test(m[1])) return m[1].replace(/[.\-]$/, '');
+      if (/(P\.?\s?O\.?|Purchase\s*Order|Order)\s*(No\.?|Number|#)\s*[:#.]?\s*$/i.test(lines[i]) && lines[i + 1]) {
+        const n = clean(lines[i + 1]).split(/\s+/)[0];
+        if (/\d/.test(n)) return n;
+      }
+    }
+    return '';
+  }
 
-            // Animate smooth opening & complete closing loop
-            if (lidOpening) {
-                lidProgress += 0.008;
-                if (lidProgress >= 1.0) lidOpening = false;
-            } else {
-                lidProgress -= 0.008;
-                if (lidProgress <= 0) lidOpening = true;
-            }
+  function findDate(lines) {
+    const D = DATE.source;
+    const six = v => /^\d{6}$/.test(v) ? v.replace(/^(\d\d)(\d\d)(\d\d)$/, '$1-$2-$3') : v;
+    const SKIP = /(issue|stax|s\.?\s*tax\s*no|ntn|phone|tel\b|deliver|due|ship|expiry|valid|dispatch|prepared|corn)/i;
+    const tries = [
+      l => new RegExp('\\b(?:P\\.?\\s?O\\.?|Purchase\\s*Order|Order)\\s*Date\\s*[:.\\-]?\\s*' + D, 'i').exec(l),
+      l => new RegExp('\\bDated\\s*[:.\\-]?\\s*' + D, 'i').exec(l),
+      l => { const m = /\bDated\s*[:.;]?\s*(\d[\d\-.\/]{4,9}\d)\b/i.exec(l); if (!m) return null;
+             const g = m[1].replace(/\D/g, ''); if (!/^\d{6}$|^\d{8}$/.test(g)) return null;
+             const dd = +g.slice(0, 2), mm = +g.slice(2, 4); if (dd < 1 || dd > 31 || mm < 1 || mm > 12) return null;
+             return [m[0], g.slice(0, 2) + '-' + g.slice(2, 4) + '-' + g.slice(4)]; },
+      l => !SKIP.test(l) && /\b(?:Dat\w{0,2}|Da\w?d|Dt)\s*[:.;]\s*(\d{1,2}[-.\/]\d{1,2}[-.\/]\d{2,4}|\d{6})\b/i.exec(l),
+      l => !SKIP.test(l) && new RegExp('\\bDate\\s*[:.\\-]?\\s*' + D, 'i').exec(l),
+      l => !SKIP.test(l) && DATE.exec(l),
+    ];
+    for (const t of tries) for (const l of lines) { const m = t(l); if (m) return six(clean(m[1])); }
+    return '';
+  }
 
-            heroAngle += 0.005;
-            colorHue = (colorHue + 0.8) % 360;
+  const COMPANY = /\b(ltd|limited|pvt|private|industries|industry|traders|trading|corporation|corp|company|co\.|enterprises?|mills?|textiles?|group|international|inc|llc|impex|sons|brothers|bros|associates|store|stores|mart|foods?|pharma\w*|packages|packaging|garments|apparel|exports?|imports?|works|fabrics?|cosmetics|chemicals?|engineering|solutions)\b/i;
+  const NOT_NAME = /purchase\s*order|^p\.?\s?o\b|\bdate\b|page\s*\d|\btel\b|phone|e-?mail|@|www\.|http|ntn|strn|gst|address|road|street|^to\b|vendor|supplier|invoice|quotation|^order\b|^\W*$/i;
 
-            function project(x, y, z) {
-                const rotY = heroAngle;
-                const rotX = 0.38;
+  function letterhead(lines) {
+    let best = null;
+    lines.slice(0, 12).forEach((l, i) => {
+      const c = clean(l.split(/\s{3,}/)[0]);
+      if (c.length < 3 || c.length > 70 || OWN.test(c) || NOT_NAME.test(c) || !/[a-z]{3}/i.test(c) || digits(c) > 3) return;
+      const score = (c.match(new RegExp(COMPANY.source, 'gi')) || []).length * 10 + Math.min(c.split(' ').length, 4) - i * 0.5;
+      if (!best || score > best.score) best = { name: c.replace(/[,:\-\s]+$/, ''), i, score };
+    });
+    return best;
+  }
 
-                let x1 = x * Math.cos(rotY) + z * Math.sin(rotY);
-                let z1 = -x * Math.sin(rotY) + z * Math.cos(rotY);
+  function findParty(lines) {
+    const strong = /\b(buyer|bill(?:ed)?\s*to|purchaser|customer(?:\s*name)?|client(?:\s*name)?|company\s*name|invoice\s*to|issued\s*by|party(?:\s*name)?|from\s*:|m\/s\.?|messrs\.?)\s*[:\-]?\s*/i;
+    const weak = /\b(consignee|ship\s*to|deliver(?:y)?\s*to|delivery\s*address)\s*[:\-]?\s*/i;
+    const BAD = /^(ex[-\s]?(shop|mill|factory|works)|same|party|n\/?a|self|as above|-)$/i;
+    const byLabel = re => {
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(re);
+        if (!m) continue;
+        let v = cutAt(lines[i].slice(m.index + m[0].length)), at = i;
+        if (!/[a-z]{3}/i.test(v)) { v = cutAt(clean(lines[i + 1] || '').split(/\s{3,}/)[0] || ''); at = i + 1; }
+        if (v && /[a-z]{3}/i.test(v) && !OWN.test(v) && !NOT_NAME.test(v) && !BAD.test(v)) return { name: v, i: at };
+      }
+      return null;
+    };
+    const top = letterhead(lines);
+    // the PO is printed on the party's letterhead, so a clear company name at the top wins
+    if (top && top.score >= 10) return top;
+    return byLabel(strong) || (top && top.score > 0 ? top : null) || byLabel(weak) || { name: '', i: -1 };
+  }
 
-                let y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
-                return [cx + x1, cy + y2];
-            }
+  function findAddress(lines, p) {
+    for (const l of lines) {
+      const m = l.match(/\baddress\s*[:\-]\s*(.+)/i);
+      if (m && !OWN.test(l)) { const v = cutAt(m[1]); if (v.length > 4) return v; }
+    }
+    if (p.i < 0) return '';
+    const out = [];
+    for (let j = p.i + 1; j < Math.min(lines.length, p.i + 4) && out.length < 2; j++) {
+      const c = clean(lines[j].split(/\s{3,}/)[0]);
+      if (!c || OWN.test(c) || /purchase\s*order|^(to|vendor|supplier|date|p\.?o)\b|[a-z\s.]{2,14}:\s*\S/i.test(c) || !/[a-z]{3}/i.test(c)) break;
+      if (/(e-?mail|@|ntn|strn)/i.test(c)) break;
+      out.push(c.replace(/^(tel|phone|ph|cell)\s*[:.]?\s*/i, 'Ph: '));
+    }
+    return out.join(', ');
+  }
 
-            // Box Bottom Base
-            const b0 = project(-size, boxH, -size);
-            const b1 = project(size, boxH, -size);
-            const b2 = project(size, boxH, size);
-            const b3 = project(-size, boxH, size);
+  function qtyByMath(row, cur) {
+    const nums = String(row || '').split(/\s+/).map(t => t.replace(/^[|‘’'`"(]+|[|‘’'`"!)]+$/g, ''))
+      .filter(t => NUM.test(t)).map(t => ({ t, v: parseFloat(t.replace(/[^\d.]/g, '')) })).filter(o => o.v > 0);
+    for (let i = 0; i < nums.length; i++) for (let j = i + 1; j < nums.length; j++) {
+      if (nums[i].v === 1 || nums[j].v === 1) continue;
+      const prod = nums[i].v * nums[j].v;
+      if (!nums.some((o, k) => k !== i && k !== j && Math.abs(o.v - prod) <= Math.max(1, o.v * 0.005))) continue;
+      const a = nums[i], b = nums[j], c = parseFloat(String(cur || '').replace(/[^\d.]/g, ''));
+      if (c === a.v || c === b.v) return cur; // the quantity column already gave one of the two
+      const whole = o => !/\.\d*[1-9]/.test(o.t) && !/\.\d{2}$/.test(o.t);
+      if (whole(a) !== whole(b)) return fixQty(whole(a) ? a.t : b.t);
+      return fixQty(a.t);
+    }
+    return '';
+  }
 
-            // Box Rim (Top opening edges)
-            const t0 = project(-size, -boxH * 0.4, -size);
-            const t1 = project(size, -boxH * 0.4, -size);
-            const t2 = project(size, -boxH * 0.4, size);
-            const t3 = project(-size, -boxH * 0.4, size);
+  const W1 = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fourty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  const WB = { hundred: 100, thousand: 1000, lac: 100000, lacs: 100000, lakh: 100000, lakhs: 100000, million: 1000000, crore: 10000000, crores: 10000000 };
+  // "NINE THOUSAND NINE HUNDRED AND TWENTY FOUR ONLY" -> 9924
+  function wordsToNumber(s) {
+    let total = 0, cur = 0, seen = false;
+    for (const w of String(s).toLowerCase().replace(/[^a-z\s-]/g, ' ').split(/[\s-]+/)) {
+      if (w in W1) { cur += W1[w]; seen = true; }
+      else if (w === 'hundred') cur = (cur || 1) * 100;
+      else if (w in WB) { total += (cur || 1) * WB[w]; cur = 0; seen = true; }
+      else if (w === 'paisa' || w === 'paise') break;
+    }
+    return seen ? total + cur : null;
+  }
 
-            // Internal Multicolor Light Radiation when lid opens
-            if (lidProgress > 0.05) {
-                const rad = size * 1.7 * lidProgress;
-                const auraGlow = hCtx.createRadialGradient(cx, cy - 10, 5, cx, cy - 10, rad);
-                auraGlow.addColorStop(0, `hsla(${colorHue}, 90%, 60%, ${lidProgress * 0.8})`);
-                auraGlow.addColorStop(0.5, `hsla(${(colorHue + 120) % 360}, 85%, 50%, ${lidProgress * 0.4})`);
-                auraGlow.addColorStop(1, 'rgba(0,0,0,0)');
+  function parse(rows) {
+    rows = rows.filter(r => r && r.cells && r.cells.length);
+    const lines = rows.map(rowText).filter(l => clean(l));
+    const party = findParty(lines);
+    const { items, headerFound } = extractItems(rows);
+    const grab = re => { for (const l of lines) { const m = l.match(re); if (m) { const v = cutAt(m[m.length - 1]); if (v) return v; } } return ''; };
+    // never carry prices or amounts onto a gate pass: drop money-looking numbers from descriptions
+    const MONEY = /^(?:rs\.?|pkr)?\(?\d{1,3}(?:,\d{3})+(?:\.\d+)?\)?$|^\d+\.\d{2,4}$|^(?:rs\.?|pkr)\d+$/i;
+    items.forEach(it => {
+      it.desc = clean(it.desc.split(' ').filter(t => !MONEY.test(t.replace(/[|!]/g, ''))).join(' ').replace(/\b(rs\.?|pkr|amount|rate|price)\s*[:=]?\s*$/i, ''));
+      if (it.qty && MONEY.test(it.qty) && /\.\d{2,}$/.test(it.qty) && !/\.0+$/.test(it.qty)) it.qty = '';
+    });
+    // quantity x rate = amount: the number that multiplies into the amount is the quantity
+    items.forEach(it => {
+      const q = qtyByMath(it._row, it.qty);
+      if (q) it.qty = q;
+      delete it._row;
+    });
+    // a unit the scan missed takes the unit used by the other items
+    const units = items.map(it => it.unit).filter(Boolean);
+    const common = units.sort((a, b) => units.filter(u => u === b).length - units.filter(u => u === a).length)[0] || (items.some(it => it.code) ? 'pcs' : '');
+    items.forEach(it => { if (!it.unit) it.unit = common; });
+    const dm = [...new Set(items.map(it => it.dmnd).filter(Boolean))];
+    const totLine = lines.find(l => /tota\S*\s*valu/i.test(l) && /\d[.\s]0{3}\b/.test(l)) || '';
+    const tq = totLine.match(/\b(\d[\d,]*)[.\s]\d{3}\b/);
+    const wordsLine = lines.find(l => /\b(thousand|hundred)\b/i.test(l) && /\bonly\b/i.test(l)) || '';
+    const amountTotal = wordsLine ? wordsToNumber(wordsLine.replace(/^.*?amount\s*[:.;]?/i, '')) : null;
+    return {
+      orderRef: grab(/\bremarks?\s*[:\-]\s*(.+)/i), carrier: grab(/\b(carrier|transporter|vehicle\s*no\.?)\s*[:\-]?\s+(.+)/i),
+      poTotal: tq ? tq[1].replace(/,/g, '') : '', amountTotal,
+      delivery: grab(/\bdelivery\s*date\s*[:\-]?\s+(.+)/i), demand: dm.join(', '),
+      party: (party.name || '').replace(/-\s+(?=\d)/g, '-'), address: findAddress(lines, party), poNo: findPO(lines), poDate: findDate(lines),
+      items, headerFound, text: lines.join('\n'),
+    };
+  }
 
-                hCtx.fillStyle = auraGlow;
-                hCtx.beginPath();
-                hCtx.arc(cx, cy - 10, rad, 0, Math.PI * 2);
-                hCtx.fill();
-            }
+  // turn plain text (cells split by 3+ spaces or tabs) into rows
+  function rowsFromText(text) {
+    return text.split(/\r?\n/).map(l => ({ cells: l.split(/\t|\s{3,}/).map((t, i) => ({ t, x0: i, x1: i + 1 })) }));
+  }
 
-            // Draw Base Box Outline
-            hCtx.shadowBlur = 12;
-            hCtx.shadowColor = '#D4AF37';
-            hCtx.strokeStyle = 'rgba(212, 175, 55, 0.85)';
-            hCtx.lineWidth = heroCanvas.width < 640 ? 1.8 : 2.5;
+  return { parse, rowsFromText, rowText, wordsToNumber };
+})();
 
-            function line(p1, p2) {
-                hCtx.beginPath();
-                hCtx.moveTo(p1[0], p1[1]);
-                hCtx.lineTo(p2[0], p2[1]);
-                hCtx.stroke();
-            }
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('mi_gp_' + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('mi_gp_' + k, JSON.stringify(v)); }catch(e){} }
+};
+const MARK = '<svg viewBox="0 0 100 80" aria-hidden="true"><g fill="#3b3b3d"><polygon points="15,22 2,40 15,58 22,58 9,40 22,22"/><polygon points="85,22 98,40 85,58 78,58 91,40 78,22"/><path d="M25 8h9l16 22 16-22h9v52h-8V22L50 45 33 22v38h-8z"/><circle cx="50" cy="52" r="4.5"/><rect x="46.5" y="59" width="7" height="19"/></g></svg>';
 
-            line(b0, b1); line(b1, b2); line(b2, b3); line(b3, b0);
-            line(t0, t1); line(t1, t2); line(t2, t3); line(t3, t0);
-            line(b0, t0); line(b1, t1); line(b2, t2); line(b3, t3);
+/* ---------- settings ---------- */
+const settings = Object.assign({ coAddr:'Rafhan Mill Road, Madina Town, Faisalabad.', prefix:'', nextNo:2336, logo:'' }, store.get('settings', {}));
+['coAddr','prefix'].forEach(k => { $(k).value = settings[k]; $(k).addEventListener('input', () => { settings[k] = $(k).value; store.set('settings', settings); if (k === 'prefix') setNo(); render(); }); });
+$('nextNo').value = settings.nextNo;
+$('nextNo').addEventListener('input', () => { settings.nextNo = Math.max(1, parseInt($('nextNo').value) || 1); store.set('settings', settings); setNo(); render(); });
+$('logo').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { settings.logo = r.result; store.set('settings', settings); render(); }; r.readAsDataURL(f); });
+$('noLogo').addEventListener('click', () => { settings.logo = ''; $('logo').value = ''; store.set('settings', settings); render(); });
 
-            // Calculate Opening/Closing Lid + Magnetic Front Flap
-            const currentAngle = lidProgress * 1.6; // 0 rad = tight close, 1.6 rad = open
-            const cosL = Math.cos(currentAngle);
-            const sinL = Math.sin(currentAngle);
+/* ---------- form state ---------- */
+const FIELDS = ['gpNo','gpDate','party','address','poNo','poDate','demand','vehicle','orderRef','remarks'];
+const blank = () => ({ code:'', desc:'', qty:'', unit:'' });
+let items = [];
+function setNo(){ $('gpNo').value = (settings.prefix || '') + settings.nextNo; }
+function today(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function fresh(){
+  FIELDS.forEach(f => $(f).value = '');
+  setNo(); $('gpDate').value = today();
+  items = [blank()]; checks = []; $('rawBox').hidden = true; drawItems(); render();
+}
+FIELDS.forEach(f => $(f).addEventListener('input', render));
 
-            // Back Hinge Lid Top Point
-            const l0 = project(-size, -boxH * 0.4 - size * 2 * sinL, -size - size * 2 * cosL);
-            const l1 = project(size, -boxH * 0.4 - size * 2 * sinL, -size - size * 2 * cosL);
+function drawItems(){
+  $('itemRows').innerHTML = items.map((it, i) => `<tr>
+    <td><input data-i="${i}" data-k="code" value="${esc(it.code)}" style="width:86px" aria-label="Code ${i+1}"></td>
+    <td><textarea data-i="${i}" data-k="desc" rows="2" aria-label="Particulars ${i+1}">${esc(it.desc)}</textarea></td>
+    <td><input data-i="${i}" data-k="qty" value="${esc(it.qty)}" style="width:66px" aria-label="Quantity ${i+1}"></td>
+    <td><input data-i="${i}" data-k="unit" value="${esc(it.unit)}" style="width:56px" aria-label="Unit ${i+1}"></td>
+    <td class="x">${it.po ? `<small style="color:var(--muted)">PO ${esc(it.po)}</small>` : ''}<button type="button" data-del="${i}" aria-label="Remove item ${i+1}">✕</button></td></tr>`).join('');
+}
+$('itemRows').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { items[+t.dataset.i][t.dataset.k] = t.value; render(); } });
+$('itemRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; items.splice(+b.dataset.del, 1); if (!items.length) items.push(blank()); drawItems(); render(); });
+$('addRow').addEventListener('click', () => { items.push(blank()); drawItems(); render(); const ins = $('itemRows').querySelectorAll('[data-k="desc"]'); ins[ins.length-1].focus(); });
+$('clearAll').addEventListener('click', fresh);
 
-            // Front Magnetic Flap Point
-            const flap0 = project(-size, -boxH * 0.4 - size * 2 * sinL + size * 0.5 * cosL, -size - size * 2 * cosL + size * 0.5 * sinL);
-            const flap1 = project(size, -boxH * 0.4 - size * 2 * sinL + size * 0.5 * cosL, -size - size * 2 * cosL + size * 0.5 * sinL);
+/* ---------- gate pass ---------- */
+function fmtDate(v){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : (v || ''); }
+const num = q => { const n = parseFloat(String(q).replace(/,/g, '')); return isNaN(n) ? null : n; };
+const LINES = 15;
 
-            hCtx.strokeStyle = 'rgba(243, 229, 171, 0.95)';
-            hCtx.lineWidth = heroCanvas.width < 640 ? 2 : 3;
-            line(t0, l0); line(t1, l1); line(l0, l1); // Main Lid
-            line(l0, flap0); line(l1, flap1); line(flap0, flap1); // Front Magnetic Lip
+function passHTML(copy){
+  const v = Object.fromEntries(FIELDS.map(f => [f, $(f).value.trim()]));
+  const list = items.filter(it => (it.desc + it.qty + it.code).trim());
+  const lines = [];
+  const ref = [v.poNo && `PO No: ${v.poNo}`, v.poDate && `Dated: ${v.poDate}`, v.demand && `Dmnd#: ${v.demand}`].filter(Boolean).join('   ·   ');
+  if (ref) lines.push(`<div class="ln ref"><span class="d">${esc(ref)}</span></div>`);
+  if (v.orderRef) lines.push(`<div class="ln ref"><span class="d">${esc(v.orderRef)}</span></div>`);
+  const multiPO = new Set(list.map(it => it.po).filter(Boolean)).size > 1;
+  list.forEach((it, i) => lines.push(`<div class="ln"><span class="c">${i + 1}.${it.code ? ' ' + esc(it.code) : ''}${multiPO && it.po ? '<br>PO ' + esc(it.po) : ''}</span><span class="d">${esc(it.desc)}</span><span class="q">${esc(it.qty)}${it.unit ? ' ' + esc(it.unit) : ''}</span></div>`));
+  const nums = list.map(it => num(it.qty)), units = [...new Set(list.map(it => (it.unit || '').toLowerCase()))];
+  if (list.length > 1 && nums.every(n => n !== null)) lines.push(`<div class="ln tot"><span class="d" style="text-align:right">Total</span><span class="q">${nums.reduce((a, b) => a + b, 0).toLocaleString('en-US')}${units.length === 1 && list[0].unit ? ' ' + esc(list[0].unit) : ''}</span></div>`);
+  if (v.vehicle) lines.push(`<div class="ln ref"><span class="d">Vehicle: ${esc(v.vehicle)}</span></div>`);
+  if (v.remarks) lines.push(`<div class="ln ref"><span class="d">Remarks: ${esc(v.remarks)}</span></div>`);
+  const dense = lines.length > LINES;
+  while (lines.length < LINES) lines.push('<div class="ln"></div>');
+  lines.push('<div class="ln sign"><span>Prepared by ____________</span><span>Receiver ____________</span></div>');
+  const logo = settings.logo ? `<img src="${esc(settings.logo)}" alt="Mustafa Impex">` : `${MARK}<span class="wm"><b>Mustafa</b><i>IMPEX</i></span>`;
+  return `<div class="gp${dense ? ' dense' : ''}">
+    ${copy ? `<span class="copy">${copy}</span>` : ''}
+    <div class="logo">${logo}</div>
+    <div class="band">GATE PASS</div>
+    <div class="head">
+      <div class="fld">Sr. No. <u>${esc(v.gpNo)}</u></div><div class="fld">Date: <u>${esc(fmtDate(v.gpDate))}</u></div>
+      <div class="fld full">Party Name: <u>${esc(v.party)}</u></div>
+    </div>
+    <div class="lines"><div class="mark">${settings.logo ? `<img src="${esc(settings.logo)}" alt="">` : MARK}</div>${lines.join('')}</div>
+    <div class="foot"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path fill="#fff" d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(settings.coAddr)}</div>
+  </div>`;
+}
+let checks = [];
+const TAX = [0, .16, .17, .18, .19, .2, .25];
+function itemOk(it){
+  const q = num0(it.qty);
+  if (!it.rate || !q) return false;
+  if (it.excl && Math.abs(q * it.rate - it.excl) < 1) return true;
+  return it.amt != null && TAX.some(t => Math.abs(q * it.rate * (1 + t) - it.amt) < 2);
+}
+function verify(c){
+  const its = items.filter(it => it.src === c.id && (String(it.desc) + it.qty).trim());
+  const label = c.po ? 'PO ' + c.po : c.file;
+  const q = its.reduce((n, it) => n + num0(it.qty), 0), qs = q.toLocaleString('en-US');
+  const pcsOk = c.pcsTotal != null && Math.abs(q - c.pcsTotal) < .001;
+  const amtSum = its.reduce((n, it) => n + (it.amt || 0), 0);
+  const amtOk = c.amtTotal != null && its.length && its.every(it => it.amt != null) && Math.abs(amtSum - c.amtTotal) < 2;
+  const badItems = its.map((it, i) => [it, i]).filter(([it]) => it.rate && !itemOk(it)).map(([it]) => it.code || it.desc.slice(0, 20));
+  const extra = c.removed ? ` (a repeated copy of ${c.removed} item${c.removed > 1 ? 's' : ''} was left out)` : '';
+  const amt = c.amtTotal != null ? 'Rs ' + c.amtTotal.toLocaleString('en-US') : '';
+  if (c.pcsTotal != null && !pcsOk) return { state: 'bad', text: `${label}: items add up to ${qs} pcs but the PO total is ${c.pcsTotal.toLocaleString('en-US')} pcs. Check the quantities.` };
+  if (badItems.length) return { state: 'bad', text: `${label}: check ${badItems.join(', ')} — quantity × rate does not match the amount on the PO.` };
+  if (pcsOk || (amtOk && its.every(itemOk))) return { state: 'ok', text: `${label}: ${its.length} item${its.length === 1 ? '' : 's'}, ${qs} pcs — verified ✓ ${pcsOk ? '(matches the PO total ' + qs + ' pcs' + (amtOk ? ' and amount ' + amt : '') + ')' : '(every quantity × rate matches, and the items add up to the PO amount ' + amt + ')'}${extra}` };
+  if (c.amtTotal != null && its.every(it => it.amt != null)) return { state: 'bad', text: `${label}: items add up to Rs ${amtSum.toLocaleString('en-US')} but the PO amount is ${amt}. An item may be missing, doubled or misread.` };
+  return { state: 'unk', text: `${label}: ${qs} pcs — could not verify (the PO total was not readable). Compare with the PO before printing.` };
+}
+function drawChecks(){
+  const box = $('checks');
+  if (!checks.length) { box.hidden = true; return; }
+  box.innerHTML = checks.map(c => { const v = verify(c); return `<div class="${v.state}"><b>${v.state === 'ok' ? '✓' : v.state === 'bad' ? '✗' : '?'}</b><span>${esc(v.text)}</span></div>`; }).join('');
+  box.hidden = false;
+}
+let lastPdf = null;
+function render(){
+  $('preview').innerHTML = passHTML('');
+  drawChecks();
+  // any edit makes the last PDF out of date, so it has to be saved again before sharing
+  if (lastPdf) { lastPdf = null; $('shareBox').hidden = true; $('shareBox').innerHTML = ''; $('pdfNote').hidden = true; }
+}
+function note(msg, err){ const n = $('pdfNote'); n.textContent = msg; n.className = 'note' + (err ? ' err' : ''); n.hidden = !msg; }
 
-            requestAnimationFrame(drawHeroBox);
+/* ---------- save, print, history ---------- */
+let saved = store.get('history', []);
+function drawHist(){
+  $('hist').innerHTML = saved.length ? saved.map((h, i) => `<li><span>Sr. ${esc(h.v.gpNo)} · ${esc(h.v.party || 'No party')}<em>${esc(fmtDate(h.v.gpDate))} · PO ${esc(h.v.poNo || '-')}</em></span>
+    <button type="button" data-open="${i}">Open</button><button type="button" class="link" data-rm="${i}">Delete</button></li>`).join('')
+    : '<li><span><em>Gate passes you print are kept here on this computer.</em></span></li>';
+}
+$('hist').addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'), r = e.target.closest('[data-rm]');
+  if (o) { const h = saved[+o.dataset.open]; FIELDS.forEach(f => $(f).value = h.v[f] || ''); items = h.items.length ? h.items.map(it => Object.assign(blank(), it)) : [blank()]; checks = h.checks || []; drawItems(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (r) { saved.splice(+r.dataset.rm, 1); store.set('history', saved); drawHist(); }
+});
+function savePass(){
+  const s = { v: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), items: JSON.parse(JSON.stringify(items)), checks: JSON.parse(JSON.stringify(checks)), at: Date.now() };
+  const at = saved.findIndex(h => h.v.gpNo === s.v.gpNo);
+  if (at >= 0) saved[at] = s; else {
+    saved.unshift(s);
+    if (s.v.gpNo === (settings.prefix || '') + settings.nextNo) { settings.nextNo++; $('nextNo').value = settings.nextNo; store.set('settings', settings); }
+  }
+  saved = saved.slice(0, 300); store.set('history', saved); drawHist();
+  const two = $('twoCopies').checked;
+  $('pageSize').textContent = two ? '@page{size:A4 landscape;margin:0}' : '@page{size:A5 portrait;margin:0}';
+  $('printArea').innerHTML = two ? passHTML('OFFICE COPY') + passHTML('PARTY COPY') : passHTML('');
+  return { two, no: s.v.gpNo, party: s.v.party };
+}
+$('printBtn').addEventListener('click', () => { savePass(); setTimeout(() => { try { window.print(); } catch (e) {} }, 80); });
+
+let downloads = null;
+if (window.claude && claude.use) claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+// one A5 PDF per copy, so the office copy and the party copy are separate files
+async function passPdf(copy){
+  const stage = document.createElement('div');
+  stage.style.cssText = 'position:fixed;left:-10000px;top:0';
+  stage.innerHTML = passHTML(copy);
+  document.body.appendChild(stage);
+  const gp = stage.querySelector('.gp');
+  gp.style.cssText = 'width:559px;min-height:794px;max-width:none;margin:0;box-shadow:none;aspect-ratio:auto';
+  try { await document.fonts.ready; } catch (e) {}
+  const c = await html2canvas(gp, { scale: 2.5, backgroundColor: '#ffffff', logging: false });
+  stage.remove();
+  const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
+  const w = Math.min(148, 210 * c.width / c.height);  // a long combined pass is shrunk to fit, never cut off
+  doc.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', (148 - w) / 2, 0, w, 210);
+  return doc.output('blob');
+}
+function saveBlob(blob, name){
+  if (downloads) return downloads.save({ filename: name, data: blob }).catch(() => {});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+$('pdfBtn').addEventListener('click', async () => {
+  const btn = $('pdfBtn'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'Making PDF…';
+  try {
+    const info = savePass();
+    await lib('out');
+    const base = `Gate Pass ${info.no || ''} ${info.party || ''}`.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const copies = info.two ? [['PARTY COPY', 'Party Copy'], ['OFFICE COPY', 'Office Copy']] : [['', '']];
+    const pdfs = [];
+    for (const [stamp, title] of copies) {
+      const blob = await passPdf(stamp);
+      const name = base + (title ? ' - ' + title : '') + '.pdf';
+      pdfs.push({ blob, name, title, no: info.no, party: info.party });
+      await saveBlob(blob, name);
+      await new Promise(r => setTimeout(r, 400));
+    }
+    lastPdf = pdfs;
+    $('shareBox').innerHTML = pdfs.map((p, i) => `<button class="share" type="button" data-share="${i}">Share ${esc(p.title || 'PDF')}</button>`).join('');
+    $('shareBox').hidden = false;
+    note(pdfs.length > 1 ? 'Saved 2 PDFs: party copy and office copy. Tap "Share Party Copy" to send it on WhatsApp.' : 'PDF saved: ' + pdfs[0].name + '. Tap "Share PDF" to send it on WhatsApp.');
+    status('PDF saved. You can print it or share it.', 'ok');
+  } catch (e) { console.error(e); note('Could not make the PDF: ' + (e.message || e), true); }
+  btn.disabled = false; btn.textContent = label;
+});
+$('shareBox').addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]'); if (!b || !lastPdf) return;
+  const pdf = lastPdf[+b.dataset.share];
+  const file = new File([pdf.blob], pdf.name, { type: 'application/pdf' });
+  const text = `Gate Pass ${pdf.no || ''} – ${pdf.party || ''}`.trim();
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: text, text }); note('Shared: ' + pdf.name); }
+    catch (err) { if (err.name !== 'AbortError') note('Sharing did not work: ' + err.message, true); }
+  } else {
+    // this browser cannot hand files to other apps: open WhatsApp so the downloaded PDF can be attached
+    note('This browser cannot share files directly. ' + pdf.name + ' is in your Downloads: attach it in the WhatsApp window that just opened.', true);
+    window.open('https://web.whatsapp.com/', '_blank');
+  }
+});
+
+/* ---------- reading the PO ---------- */
+const J = 'https://cdn.jsdelivr.net/npm/';
+const LIBS = {
+  pdf: [J + 'pdfjs-dist@3.11.174/build/pdf.min.js', J + 'pdfjs-dist@3.11.174/build/pdf.worker.min.js'],
+  ocr: [J + 'tesseract.js@5.1.1/dist/tesseract.min.js'],
+  xlsx: [J + 'xlsx@0.18.5/dist/xlsx.full.min.js'],
+  docx: [J + 'mammoth@1.6.0/mammoth.browser.min.js'],
+  out: [J + 'html2canvas@1.4.1/dist/html2canvas.min.js', J + 'jspdf@2.5.1/dist/jspdf.umd.min.js'],
+};
+const here = p => new URL(p, location.href).href;
+const loaded = {};
+function script(src){ return loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('Could not load the reader. Check the internet connection and try again.')); }; document.head.appendChild(s); })); }
+async function lib(name){ for (const src of LIBS[name]) await script(src); }
+function status(msg, cls, pct){
+  $('status').textContent = msg; $('status').className = cls || '';
+  $('bar').style.display = pct == null ? 'none' : 'block'; $('bar').firstElementChild.style.width = (pct || 0) + '%';
+}
+
+// a PDF text item can hold several words; split it so each word keeps its own position
+function splitItem(it){
+  const parts = it.s.split(/(\s+)/), per = it.w / Math.max(it.s.length, 1), out = []; let x = it.x;
+  parts.forEach(p => { if (p.trim()) out.push({ t: p, x0: x, x1: x + p.length * per }); x += p.length * per; });
+  return out;
+}
+function pdfRows(items){
+  const its = items.filter(i => i.str && i.str.trim()).map(i => ({ s:i.str, x:i.transform[4], y:i.transform[5], w:i.width, h:Math.abs(i.transform[3]) || Math.abs(i.transform[0]) || 10 }));
+  its.sort((a, b) => b.y - a.y || a.x - b.x);
+  const lines = [];
+  for (const it of its) {
+    const L = lines.slice(-4).find(l => Math.abs(l.y - it.y) <= Math.max(2, it.h * 0.45));
+    if (L) L.items.push(it); else lines.push({ y: it.y, items: [it] });
+  }
+  return lines.map(L => {
+    L.items.sort((a, b) => a.x - b.x);
+    const cells = []; let cur = null;
+    for (const it of L.items) {
+      if (!cur) { cur = { t: it.s, x0: it.x, x1: it.x + it.w }; continue; }
+      const gap = it.x - cur.x1;
+      if (gap > Math.max(it.h * 0.9, 5)) { cells.push(cur); cur = { t: it.s, x0: it.x, x1: it.x + it.w }; }
+      else { cur.t += (gap > it.h * 0.12 && !/\s$/.test(cur.t) && !/^\s/.test(it.s) ? ' ' : '') + it.s; cur.x1 = Math.max(cur.x1, it.x + it.w); }
+    }
+    if (cur) cells.push(cur);
+    return { cells, words: L.items.flatMap(splitItem) };
+  });
+}
+
+let ocrWorker = null, ocrLabel = '', OCR_SCALE = 3.5;
+async function ocr(image, label){
+  await lib('ocr');
+  ocrLabel = label;
+  if (!ocrWorker) {
+    status('Getting the scan reader ready (first time takes a little longer)…', '', 5);
+    ocrWorker = await Tesseract.createWorker('eng', 1, {
+      workerPath: J + 'tesseract.js@5.1.1/dist/worker.min.js', corePath: J + 'tesseract.js-core@5.1.1',
+      langPath: J + '@tesseract.js-data/eng@1.0.0/4.0.0_best_int', logger: m => {
+      if (m.status === 'recognizing text') status(`Reading ${ocrLabel}… ${Math.round(m.progress * 100)}%`, '', Math.round(m.progress * 100));
+    }});
+  }
+  if (!(image instanceof HTMLCanvasElement)) {
+    try { image = cleanPhoto(await createImageBitmap(image)); } catch (e) { console.error(e); }
+  }
+  const { data } = await ocrWorker.recognize(image);
+  const rows = [];
+  for (const line of (data.lines || [])) {
+    const words = (line.words || []).filter(w => w.text && w.text.trim());
+    if (!words.length) continue;
+    const h = Math.max(8, line.bbox.y1 - line.bbox.y0);
+    const cells = []; let cur = null;
+    for (const w of words) {
+      if (cur && w.bbox.x0 - cur.x1 <= h * 1.1) { cur.t += ' ' + w.text; cur.x1 = w.bbox.x1; }
+      else { if (cur) cells.push(cur); cur = { t: w.text, x0: w.bbox.x0, x1: w.bbox.x1 }; }
+    }
+    cells.push(cur); rows.push({ cells, words: words.map(w => ({ t: w.text, x0: w.bbox.x0, x1: w.bbox.x1 })) });
+  }
+  if (!rows.length && data.text) return POParser.rowsFromText(data.text);
+  return rows;
+}
+
+
+/* ---------- photo cleanup before reading: crop to the paper, straighten, even out light ---------- */
+function cleanPhoto(bmp){
+  const W0 = bmp.width, H0 = bmp.height;
+  // 1. small grey copy to find the paper and the tilt
+  const s = Math.min(1, 900 / Math.max(W0, H0)), sw = Math.round(W0 * s), sh = Math.round(H0 * s);
+  const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
+  const sg = sc.getContext('2d', { willReadFrequently: true }); sg.drawImage(bmp, 0, 0, sw, sh);
+  const sd = sg.getImageData(0, 0, sw, sh).data, grey = new Float32Array(sw * sh);
+  for (let i = 0; i < sw * sh; i++) grey[i] = sd[i*4] * .299 + sd[i*4+1] * .587 + sd[i*4+2] * .114;
+  const sorted = Float32Array.from(grey).sort(), p95 = sorted[Math.floor(sorted.length * .95)];
+  const bright = p95 * .72;
+  const rowOk = [], colCount = new Array(sw).fill(0);
+  for (let y = 0; y < sh; y++) { let n = 0; for (let x = 0; x < sw; x++) if (grey[y*sw+x] > bright) { n++; colCount[x]++; } rowOk.push(n > sw * .35); }
+  let y0 = rowOk.indexOf(true), y1 = rowOk.lastIndexOf(true);
+  const rows = Math.max(1, y1 - y0);
+  let x0 = colCount.findIndex(c => c > rows * .35), x1 = sw - 1 - [...colCount].reverse().findIndex(c => c > rows * .35);
+  if (y0 < 0 || x0 < 0 || x1 - x0 < sw * .3 || y1 - y0 < sh * .3) { x0 = 0; y0 = 0; x1 = sw - 1; y1 = sh - 1; }
+  // 2. tilt: the angle at which text lines line up best
+  const pts = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (grey[y*sw+x] < p95 * .55) pts.push(x, y);
+  let best = 0, bestScore = -1;
+  for (let a = -5; a <= 5.001; a += .25) {
+    const t = Math.tan(a * Math.PI / 180), hist = new Float32Array(sh * 2 + 10);
+    for (let i = 0; i < pts.length; i += 2) { const yy = Math.round(pts[i+1] - pts[i] * t + sh / 2); if (yy >= 0 && yy < hist.length) hist[yy]++; }
+    let sc2 = 0; for (const v of hist) sc2 += v * v;
+    if (sc2 > bestScore) { bestScore = sc2; best = a; }
+  }
+  // 3. full-size crop, straightened and enlarged so the text is big enough to read
+  const cx0 = x0 / s, cy0 = y0 / s, cw = (x1 - x0 + 1) / s, ch = (y1 - y0 + 1) / s;
+  const k = Math.min(3, Math.max(1, 2600 / cw));
+  const out = document.createElement('canvas'); out.width = Math.round(cw * k); out.height = Math.round(ch * k);
+  const g = out.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height); g.imageSmoothingQuality = 'high';
+  g.translate(out.width / 2, out.height / 2); g.rotate(-best * Math.PI / 180); g.scale(k, k);
+  g.drawImage(bmp, cx0, cy0, cw, ch, -cw / 2, -ch / 2, cw, ch);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // 4. even out shadows: divide by the local paper brightness, then stretch the contrast
+  const W = out.width, H = out.height, img = g.getImageData(0, 0, W, H), d = img.data;
+  const bw = Math.max(8, Math.round(W / 40)), bh = Math.max(8, Math.round(H / 40));
+  const bc = document.createElement('canvas'); bc.width = bw; bc.height = bh;
+  const bg = bc.getContext('2d', { willReadFrequently: true }); bg.drawImage(out, 0, 0, bw, bh);
+  const bd = bg.getImageData(0, 0, bw, bh).data, small = new Float32Array(bw * bh);
+  for (let i = 0; i < bw * bh; i++) small[i] = bd[i*4] * .299 + bd[i*4+1] * .587 + bd[i*4+2] * .114;
+  const paper = new Float32Array(bw * bh);  // local maximum = the paper, not the ink
+  for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+    let m = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < bh && xx >= 0 && xx < bw) m = Math.max(m, small[yy*bw+xx]); }
+    paper[y*bw+x] = Math.max(m, 40);
+  }
+  for (let y = 0; y < H; y++) {
+    const fy = Math.min(bh - 1.001, Math.max(0, y / H * bh - .5)), iy = Math.floor(fy), ty = fy - iy;
+    for (let x = 0; x < W; x++) {
+      const fx = Math.min(bw - 1.001, Math.max(0, x / W * bw - .5)), ix = Math.floor(fx), tx = fx - ix;
+      const pb = (paper[iy*bw+ix] * (1-tx) + paper[iy*bw+ix+1] * tx) * (1-ty) + (paper[(iy+1)*bw+ix] * (1-tx) + paper[(iy+1)*bw+ix+1] * tx) * ty;
+      const i = (y * W + x) * 4, v = d[i] * .299 + d[i+1] * .587 + d[i+2] * .114;
+      let n = v / pb;                       // 1 = clean paper, lower = ink
+      n = Math.max(0, Math.min(1, (n - .35) / .55));
+      const o = 255 * n;
+      d[i] = d[i+1] = d[i+2] = o;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return out;
+}
+
+async function readPdf(file){
+  status('Opening PDF…', '', 10);
+  await lib('pdf');
+  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  // every page is kept separately, so a repeated copy of a page can be recognised and left out
+  const pages = [];
+  for (let p = 1; p <= pdf.numPages; p++) pages.push(pdfRows((await (await pdf.getPage(p)).getTextContent()).items));
+  const r = POParser.parse(pages.flat());
+  if (r.items.length && r.party) return pages;
+  // printed-to-PDF or scanned: the page is a picture, so read it like a photo
+  const scans = [];
+  for (let p = 1; p <= Math.min(pdf.numPages, 8); p++) {
+    const page = await pdf.getPage(p), vp = page.getViewport({ scale: OCR_SCALE });
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    scans.push(await ocr(c, `page ${p} of ${pdf.numPages}`));
+  }
+  return scans;
+}
+async function readSheet(file){
+  status('Opening Excel…', '', 30);
+  await lib('xlsx');
+  const wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
+  const rows = [];
+  wb.SheetNames.forEach(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: '' })
+    .forEach(r => rows.push({ cells: r.map((t, i) => ({ t: String(t), x0: i, x1: i + 1 })) })));
+  return rows;
+}
+async function readDocx(file){
+  status('Opening Word file…', '', 30);
+  await lib('docx');
+  const { value } = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+  const doc = new DOMParser().parseFromString(value, 'text/html'), rows = [];
+  const txt = el => el.textContent.replace(/\s+/g, ' ').trim();
+  (function walk(node){
+    for (const el of node.children) {
+      if (el.tagName === 'TABLE') {
+        for (const tr of el.querySelectorAll(':scope > tbody > tr, :scope > thead > tr, :scope > tr')) {
+          const tds = [...tr.children];
+          if (tds.some(td => td.querySelectorAll('p').length > 1 || td.querySelector('table'))) {
+            tds.forEach((td, i) => { const ps = td.querySelectorAll('p'); (ps.length ? [...ps] : [td]).forEach(p => { const t = txt(p); if (t) rows.push({ cells: [{ t, x0: i, x1: i + 1 }] }); }); });
+          } else {
+            let i = 0; const cells = [];
+            tds.forEach(td => { const span = +td.getAttribute('colspan') || 1; cells.push({ t: txt(td), x0: i, x1: i + span }); i += span; });
+            rows.push({ cells });
+          }
         }
-        drawHeroBox();
+      } else if (/^(P|H\d|LI)$/.test(el.tagName)) { const t = txt(el); if (t) rows.push({ cells: [{ t, x0: 0, x1: 1 }] }); }
+      else walk(el);
+    }
+  })(doc.body);
+  return rows;
+}
 
-        // Mobile Menu: right-side drawer
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuOverlay = document.getElementById('menu-overlay');
-        const menuClose = document.getElementById('mobile-menu-close');
+async function readOne(file){
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.pdf') || file.type === 'application/pdf') return readPdf(file);
+  if (/\.(xlsx|xls|csv)$/.test(name)) return [await readSheet(file)];
+  if (name.endsWith('.docx')) return [await readDocx(file)];
+  if (name.endsWith('.doc')) throw new Error('Old .doc files cannot be read. Open it in Word and "Save As" .docx or PDF, then upload again.');
+  if (file.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|heic)$/.test(name)) return [await ocr(file, 'the photo')];
+  throw new Error('This file type is not supported. Use PDF, a photo, Excel or Word (.docx).');
+}
+let appendNext = false;
+const num0 = q => parseFloat(String(q).replace(/,/g, '')) || 0;
+const itemKey = it => [it.code, num0(it.qty), it.amt == null ? '' : it.amt, String(it.desc).slice(0, 14)].join('|');
+// when a PO's own totals say items were doubled, drop the exact repeats
+function dropRepeats(r){
+  const sumQ = list => list.reduce((n, it) => n + num0(it.qty), 0), sumA = list => list.reduce((n, it) => n + (it.amt || 0), 0);
+  const wrong = list => (r.poTotal && Math.abs(sumQ(list) - +r.poTotal) > .001) || (r.amountTotal != null && list.every(it => it.amt != null) && Math.abs(sumA(list) - r.amountTotal) > 2);
+  if (!wrong(r.items)) return;
+  const seen = new Set(), once = r.items.filter(it => { const k = itemKey(it); if (seen.has(k)) return false; seen.add(k); return true; });
+  if (once.length < r.items.length && !wrong(once)) { r.removed = r.items.length - once.length; r.items = once; }
+}
+async function handle(files){
+  files = [...(files || [])];
+  if (!files.length) return;
+  const append = appendNext; appendNext = false;
+  const pieces = [], failed = [];
+  for (let i = 0; i < files.length; i++) {
+    try {
+      if (files.length > 1) status(`Reading PO ${i + 1} of ${files.length}: ${files[i].name}…`, '', Math.round(i / files.length * 100));
+      const pages = await readOne(files[i]);
+      pages.forEach((rows, pi) => { const r = POParser.parse(rows); r.file = files[i].name + (pages.length > 1 ? ` (page ${pi + 1})` : ''); r.page = pi; pieces.push(r); });
+    } catch (err) { console.error(err); failed.push(files[i].name + ' (' + (err.message || 'could not read') + ')'); }
+  }
+  // pages and files of the same PO number become one PO; a repeated copy of a page adds nothing
+  const results = [], notes = [];
+  for (const r of pieces) {
+    if (r.page > 0 && !r.items.length && !r.poNo) continue;          // blank or terms page
+    const same = r.poNo && results.find(x => x.poNo === r.poNo);
+    if (same) {
+      const have = new Set(same.items.map(itemKey)), extra = r.items.filter(it => !have.has(itemKey(it)));
+      if (!extra.length) { notes.push(`${r.file}: same PO ${r.poNo} again, not added twice.`); continue; }
+      same.items.push(...extra);
+      if (!same.poTotal) same.poTotal = r.poTotal;
+      if (same.amountTotal == null) same.amountTotal = r.amountTotal;
+      same.text += '\n' + r.text;
+      continue;
+    }
+    results.push(r);
+  }
+  results.forEach(dropRepeats);
+  // a PO already on this gate pass is not added again
+  const fresh = results.filter(r => {
+    if (append && r.poNo && checks.some(c => c.po === r.poNo)) { notes.push(`PO ${r.poNo} is already on this gate pass, not added again.`); return false; }
+    return true;
+  });
+  if (fresh.length) apply(fresh, append, notes);
+  else if (notes.length) status(notes.join(' '), 'err');
+  if (failed.length) status((fresh.length ? $('status').textContent + ' ' : '') + 'Could not read: ' + failed.join('; '), 'err');
+}
 
-        function openMenu() {
-            mobileMenu.classList.remove('translate-x-full');
-            mobileMenu.classList.add('menu-open');
-            mobileMenu.setAttribute('aria-hidden', 'false');
-            menuOverlay.classList.remove('opacity-0', 'pointer-events-none');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeMenu() {
-            mobileMenu.classList.add('translate-x-full');
-            mobileMenu.classList.remove('menu-open');
-            mobileMenu.setAttribute('aria-hidden', 'true');
-            menuOverlay.classList.add('opacity-0', 'pointer-events-none');
-            document.body.style.overflow = '';
-        }
+const splitU = s => String(s || '').split(/\s*[,|]\s*/).filter(Boolean);
+const joinU = (list, sep) => [...new Set(list.flatMap(splitU))].join(sep || ', ');
 
-        menuBtn.addEventListener('click', openMenu);
-        menuClose.addEventListener('click', closeMenu);
-        menuOverlay.addEventListener('click', closeMenu);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-        window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMenu(); });
+function apply(results, append, notes){
+  if (!append) fresh();
+  const cur = { party: $('party').value, address: $('address').value, poNo: $('poNo').value, poDate: $('poDate').value, demand: $('demand').value, vehicle: $('vehicle').value, orderRef: $('orderRef').value };
+  const parties = [...new Set([cur.party, ...results.map(r => r.party)].filter(Boolean).map(p => p.trim()))];
+  $('party').value = parties[0] || '';
+  $('address').value = cur.address || (results.find(r => r.address) || {}).address || '';
+  $('poNo').value = joinU([cur.poNo, ...results.map(r => r.poNo)]);
+  $('poDate').value = joinU([cur.poDate, ...results.map(r => r.poDate)]);
+  $('demand').value = joinU([cur.demand, ...results.map(r => r.demand)]);
+  $('vehicle').value = cur.vehicle || (results.find(r => r.carrier) || {}).carrier || '';
+  $('orderRef').value = [...new Set([cur.orderRef, ...results.map(r => r.orderRef)].filter(Boolean))].join(' | ');
+  items = items.filter(it => (it.desc + it.qty + it.code).trim());
+  results.forEach((r, i) => {
+    const id = 'c' + Date.now().toString(36) + i;
+    checks.push({ id, po: r.poNo || '', file: r.file, pcsTotal: r.poTotal ? +r.poTotal : null, amtTotal: r.amountTotal, removed: r.removed || 0 });
+    r.items.forEach(it => items.push({ code: it.code || '', desc: it.desc, qty: it.qty, unit: it.unit, po: r.poNo || '', src: id, rate: it.rate, excl: it.excl, amt: it.amt }));
+  });
+  if (!items.length) items.push(blank());
+  drawItems(); render();
+  $('raw').textContent = results.map(r => `----- ${r.file} -----\n` + (r.text || '(no text found)')).join('\n\n'); $('rawBox').hidden = false;
+  $('addPoBtn').hidden = false;
+  const total = results.reduce((n, r) => n + r.items.length, 0);
+  const noItems = results.filter(r => !r.items.length).map(r => r.file);
+  let msg = results.length === 1 && !append
+    ? `Read ${results[0].file}: found ${[results[0].party && 'party', results[0].poNo && 'PO no.', results[0].poDate && 'PO date', total && total + ' item' + (total > 1 ? 's' : '')].filter(Boolean).join(', ') || 'nothing clear'}.`
+    : `${append ? 'Added' : 'Combined'} ${results.length} PO${results.length > 1 ? 's' : ''} (${joinU(results.map(r => r.poNo)) || 'no PO no. found'}) — ${total} item${total === 1 ? '' : 's'}.`;
+  const warn = [];
+  if (parties.length > 1) warn.push(`These POs are from different parties (${parties.join(' / ')}). Check the party name.`);
+  if (noItems.length) warn.push(`No items found in: ${noItems.join(', ')}. Please type them in.`);
+  if (!$('party').value) warn.push('Please fill in the party name.');
+  if (notes && notes.length) warn.push(...notes);
+  const v = checks.map(verify), bad = v.filter(x => x.state !== 'ok').length;
+  status(msg + (warn.length ? ' ' + warn.join(' ') : '') + (bad ? ' See the check above the gate pass.' : ' All quantities verified against the PO ✓.'), warn.length || bad ? 'err' : 'ok');
+}
 
-        // Close menu when a link is tapped
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
+const drop = $('drop');
+drop.addEventListener('click', () => $('file').click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', e => { handle(e.target.files); e.target.value = ''; });
+['filePdf', 'fileImg', 'fileCam'].forEach(id => $(id).addEventListener('change', e => { handle(e.target.files); e.target.value = ''; }));
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => $(b.dataset.pick).click()));
+// a PO shared to this app from WhatsApp or Files arrives here (see sw.js)
+async function takeShared(){
+  if (!/[?&]shared=/.test(location.search) || !('caches' in window)) return;
+  history.replaceState(null, '', location.pathname);
+  try {
+    const c = await caches.open('gatepass-share'), keys = await c.keys(), files = [];
+    for (const k of keys) {
+      const r = await c.match(k), b = await r.blob();
+      files.push(new File([b], decodeURIComponent(r.headers.get('X-Name') || 'shared-po'), { type: b.type || r.headers.get('Content-Type') || '' }));
+      await c.delete(k);
+    }
+    if (files.length) { status('Reading the shared PO…', '', 5); handle(files); }
+  } catch (e) { console.error(e); }
+}
+if (!document.body.classList.contains('locked')) takeShared();
+document.addEventListener('gp-unlocked', takeShared);
+$('addPoBtn').addEventListener('click', () => { appendNext = true; $('file').click(); });
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => handle(e.dataTransfer.files));
+document.addEventListener('paste', e => { const f = e.clipboardData?.files; if (f && f.length) handle(f); });
 
-        // QUERY FORM: send directly to email (no mail app) + show confirmation
-        const queryForm = document.getElementById('query-form');
-        const querySuccess = document.getElementById('query-success');
-        const queryError = document.getElementById('query-error');
-        const submitBtn = document.getElementById('query-submit-btn');
-        const sendAnotherBtn = document.getElementById('send-another-btn');
-        const QUERY_ENDPOINT = 'https://formsubmit.co/ajax/shaan_khalid@hotmail.com';
+const SAMPLE = `Shahzad Textile Mills Ltd U-5- 2
+Office No. 701, 7th Floor, Tricon Corporate Center 73-E, Main Jail Road, Gulberg-II, Lahore
+Phones : +924236407340-41
+Purchase Order No : 789
+Supplier :   MUSTAFA IMPEX   Supplier Code: SCS-0372   Dated :   30-11-26
+Item Code   Dmnd#   Particulars   Unit   Quantity   Rate   Amount
+PM-3001   377   PRINTED CARTON L=50 x W=37 x H=40 cm 5 Ply N/A crew 13-15   pcs   8.000   270.0000   2,160.00
+PM-3004   377   PRINTED CARTON L=59 x W=36.5 x H=27 cm 5 Ply N/A QTR 10-13   pcs   6.000   225.0000   1,350.00
+PM-3005   377   PRINTED CARTON L=59 x W=40 x H=27 cm 5 Ply N/A QTR 13-15   pcs   20.000   245.0000   4,900.00
+Total Value :      34.000      8,410.00
+Remarks :   FOR ORDER NO-1602 SOCKS ALLIANCE
+Carrier   Mill Van`;
+$('sampleBtn').addEventListener('click', () => { const r = POParser.parse(POParser.rowsFromText(SAMPLE)); r.file = 'sample (copy of the Shahzad PO 789)'; apply([r], false); });
 
-        queryForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            queryError.classList.add('hidden');
-
-            const fd = new FormData(queryForm);
-            const payload = Object.fromEntries(fd.entries());
-            payload._subject = 'New Query from MK Packaging Website - ' + (payload.Name || 'Customer');
-            payload._template = 'table';
-            payload._captcha = 'false';
-            if (payload.email) payload._replyto = payload.email;
-
-            const originalText = submitBtn.textContent;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-
-            try {
-                const res = await fetch(QUERY_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json().catch(() => ({}));
-
-                if (res.ok && (data.success === true || data.success === 'true')) {
-                    queryForm.classList.add('hidden');
-                    querySuccess.classList.remove('hidden');
-                    queryForm.reset();
-                    querySuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    throw new Error('Send failed');
-                }
-            } catch (err) {
-                queryError.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalText;
-            }
-        });
-
-        sendAnotherBtn.addEventListener('click', () => {
-            querySuccess.classList.add('hidden');
-            queryForm.classList.remove('hidden');
-        });
-    </script>
+fresh(); drawHist();
+}
+</script>
 </body>
 </html>
